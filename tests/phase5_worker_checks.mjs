@@ -54,7 +54,27 @@ export async function runPhase5WorkerChecks({ base, reviewKey, partnerId, listin
   }));
   assert.equal(listingInquiry.status, 201, 'A valid listing inquiry is stored separately from the analytics choice.');
   assert.equal(listingInquiry.body.emailConfirmation, 'not_configured');
-  assert.match(listingInquiry.body.message, /Response window: within 24 hours/);
+  assert.match(listingInquiry.body.message, /not a reservation/);
+  const detailInquiry = await readJson(await fetch(`${base}/api/directory/listings/phase5-worker-test-listing/inquiries`, {
+    method: 'POST', headers: { origin: base, 'content-type': 'application/json', 'cf-connecting-ip': '203.0.113.44' },
+    body: JSON.stringify({ name: 'Synthetic Detail Traveler', email: 'phase5-detail@example.test', notes: 'A synthetic preferred-date request for local testing.',
+      preferredDate: '2030-02-10', partySize: '2', consent: true, submissionKey: randomUUID() }),
+  }));
+  assert.equal(detailInquiry.status, 201, 'A clean public listing slug accepts a non-binding date/party inquiry.');
+  assert.match(detailInquiry.body.message, /No live availability was checked/);
+  const storedDetailNotes = query(`SELECT notes FROM inquiries WHERE id = ${sql(detailInquiry.body.reference)}`)[0].notes;
+  assert.match(storedDetailNotes, /Requested date \(not availability\): 2030-02-10; party size 2\./);
+  const partialDetailInquiry = await readJson(await fetch(`${base}/api/directory/listings/phase5-worker-test-listing/inquiries`, {
+    method: 'POST', headers: { origin: base, 'content-type': 'application/json', 'cf-connecting-ip': '203.0.113.45' },
+    body: JSON.stringify({ name: 'Synthetic Detail Traveler', email: 'phase5-detail@example.test', notes: 'A partial date request must be rejected.',
+      preferredDate: '2030-02-10', partySize: '', consent: true, submissionKey: randomUUID() }),
+  }));
+  assert.equal(partialDetailInquiry.status, 400, 'A partial date/party request is rejected before insertion.');
+  const placeholderDetailInquiry = await readJson(await fetch(`${base}/api/directory/listings/amalfi-sample-cliffside-stay/inquiries`, {
+    method: 'POST', headers: { origin: base, 'content-type': 'application/json', 'cf-connecting-ip': '203.0.113.46' },
+    body: JSON.stringify({ name: 'Synthetic Detail Traveler', email: 'phase5-detail@example.test', notes: 'A placeholder must not accept a real inquiry.', consent: true, submissionKey: randomUUID() }),
+  }));
+  assert.equal(placeholderDetailInquiry.status, 404, 'A fictional sample listing cannot receive a host inquiry.');
   const acceptedListingInquiryCount = Number(query(`SELECT COUNT(*) AS count FROM inquiries WHERE partner_id = ${sql(partnerId)}`)[0].count);
   const submitFixtureInquiry = key => fetch(`${base}/api/listings/${encodeURIComponent(partnerId)}/inquiries`, {
     method: 'POST', headers: { origin: base, 'content-type': 'application/json', 'cf-connecting-ip': '203.0.113.43' },

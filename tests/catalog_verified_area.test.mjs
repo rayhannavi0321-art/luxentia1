@@ -72,8 +72,18 @@ assert.match(listingDetail, /Only reviews with confirmed completed-stay proof an
   'listing details explain the completed-stay and approval gate for public reviews');
 assert.match(listingDetail, /does not save an item-level itinerary, check live availability, make a reservation or accept payment\./,
   'listing save copy distinguishes a trip idea from a real booking or payment');
-assert.match(listingDetail, /does not check live availability, create a booking, accept payment/,
+assert.match(listingDetail, /does not check live availability, make a reservation, or accept payment/,
   'listing inquiry copy does not imply a reservation or checkout');
+assert.match(listingDetail, /id="request-check-in"[\s\S]*?id="request-check-out"[\s\S]*?id="request-stay-party-size"/,
+  'stay inquiries can capture a requested date range and guest count');
+assert.match(listingDetail, /id="request-preferred-date"[\s\S]*?id="request-party-size"/,
+  'experience inquiries can capture a preferred date and party size');
+assert.match(listingDetail, /I agree that my name, email, message and any dates or party size I provide may be stored/,
+  'the request form obtains consent for the optional trip details it stores');
+assert.match(source, /const isPlaceholder = listing\.isPlaceholder === true;[\s\S]*?form\.hidden = isPlaceholder;[\s\S]*?if \(isPlaceholder\) return;/,
+  'fictional sample detail pages never expose the request form or host inquiry CTA');
+assert.match(source, /fetch\(`\/api\/directory\/listings\/\$\{encodeURIComponent\(listing\.slug\)\}\/inquiries`/,
+  'real listing inquiries use the clean public listing slug in their local API route');
 assert.match(source, /saveButton\.disabled = isPlaceholder;[\s\S]*?if \(isPlaceholder\) \{[\s\S]*?Fictional sample listings cannot be saved as real trip ideas\.[\s\S]*?\} else \{[\s\S]*?saveButton\.addEventListener\('click'/,
   'placeholder listing detail pages keep Save-to-trip disabled and attach no save handler');
 assert.match(source, /const canonical = new URL\(listingUrl\(listing\), location\.origin\)\.href;[\s\S]*?url: canonical/,

@@ -1,6 +1,7 @@
 import { createHostPasskeyApi } from './host-passkeys.js';
 import { createReviewInvite } from './review-api.js';
 import { BUSINESS_PLANS, hasFeaturedEntitlement, localMockBillingEnabled, readBusinessPlan } from './business-plan.js';
+import { buildListingInquiryNotes } from './booking-intent.js';
 
 const COOKIE = '__Host-lx_host_session';
 const SESSION_HOURS = 8;
@@ -489,46 +490,69 @@ export function createHostApi(deps) {
     }
 
     const listingInquiryMatch = route.match(/^\/api\/listings\/([a-f0-9-]{36})\/inquiries$/i);
-    if (listingInquiryMatch && request.method === 'POST') {
-      if (!sameOriginJsonRequest(request)) return json({ error: 'Use the Luxentia directory form to contact a business.' }, 403);
+    const detailInquiryMatch = route.match(/^\/api\/directory\/listings\/([a-z0-9-]{1,100})\/inquiries$/i);
+    if ((listingInquiryMatch || detailInquiryMatch) && request.method === 'POST') {
+      if (!sameOriginJsonRequest(request)) return json({ error: 'Use the Luxentia listing inquiry form to contact a business.' }, 403);
       let data;
-      try { data = await readBody(request, 5000); } catch (error) { return json({ error: error.message }, 400); }
+      try { data = await readBody(request, 6000); } catch (error) { return json({ error: error.message }, 400); }
       if (text(data.websiteHoneypot, 200)) return json({ ok: true, message: 'Thank you. Your inquiry has been received.' }, 202);
-      const allowed = new Set(['name', 'email', 'timing', 'notes', 'consent', 'websiteHoneypot', 'submissionKey']);
+      const allowed = new Set(['name', 'email', 'timing', 'notes', 'consent', 'websiteHoneypot', 'submissionKey',
+        'checkIn', 'checkOut', 'preferredDate', 'partySize']);
       if (Object.keys(data).some(key => !allowed.has(key))) return json({ error: 'Please submit the directory inquiry form.' }, 400);
+      for (const key of ['checkIn', 'checkOut', 'preferredDate', 'partySize']) {
+        if (Object.hasOwn(data, key) && typeof data[key] !== 'string') return json({ error: 'Please submit valid trip details.' }, 400);
+      }
       const submissionKey = data.submissionKey === undefined ? '' : text(data.submissionKey, 36);
       if (data.submissionKey !== undefined && !validInquiryKey(submissionKey)) return json({ error: 'Please refresh the form and try again.' }, 400);
-      const profile = await env.DB.prepare(`SELECT p.id, b.name AS business_name, l.id AS listing_id, l.title AS listing_title
-        FROM partner_submissions p
-        JOIN listings l ON l.partner_submission_id = p.id AND l.status = 'published' AND l.is_placeholder = 0
-        JOIN businesses b ON b.id = l.business_id AND b.status = 'approved' AND b.is_placeholder = 0
-          AND b.partner_submission_id = p.id
-        WHERE p.id = ? AND p.request_type = 'new_business' AND p.status = 'approved' AND p.listing_title != ''
-          AND ${PUBLIC_LISTING_ELIGIBILITY}`)
-        .bind(listingInquiryMatch[1]).first();
+      const profile = listingInquiryMatch
+        ? await env.DB.prepare(`SELECT p.id AS partner_id, b.name AS business_name, l.id AS listing_id, l.title AS listing_title, l.type
+          FROM partner_submissions p
+          JOIN listings l ON l.partner_submission_id = p.id AND l.status = 'published' AND l.is_placeholder = 0
+          JOIN businesses b ON b.id = l.business_id AND b.status = 'approved' AND b.is_placeholder = 0
+            AND b.partner_submission_id = p.id
+          WHERE p.id = ? AND p.request_type = 'new_business' AND p.status = 'approved' AND p.listing_title != ''
+            AND ${PUBLIC_LISTING_ELIGIBILITY}`)
+          .bind(listingInquiryMatch[1]).first()
+        : await env.DB.prepare(`SELECT p.id AS partner_id, b.name AS business_name, l.id AS listing_id, l.title AS listing_title, l.type
+          FROM listings l
+          JOIN businesses b ON b.id = l.business_id AND b.status = 'approved' AND b.is_placeholder = 0
+          LEFT JOIN partner_submissions p ON p.id = l.partner_submission_id
+          WHERE l.slug = ? AND l.status = 'published' AND l.is_placeholder = 0
+            AND ${PUBLIC_LISTING_ELIGIBILITY}`)
+          .bind(detailInquiryMatch[1]).first();
       if (!profile) return json({ error: 'That approved listing is not available.' }, 404);
       const name = text(data.name, 80);
       const email = text(data.email, 254).toLowerCase();
       const timing = text(data.timing, 60);
-      const notes = text(data.notes, 1500);
-      if (data.consent !== true) return json({ error: 'Please confirm that your contact details and message may be shared with this business.' }, 400);
-      if (name.length < 2 || !validEmail(email, 254) || notes.length < 15) return json({ error: 'Enter your name, a valid email address, and a message of at least 15 characters.' }, 400);
-      const submitted = { name, email, destination: profile.listing_title, timing, notes, partnerId: profile.id };
-      const duplicateMessage = `It remains available to ${profile.business_name} in its Luxentia host account and to authorized Luxentia reviewers. No email or booking is sent automatically.`;
+      const requestNotes = buildListingInquiryNotes({
+        listingType: profile.type,
+        checkIn: text(data.checkIn, 10), checkOut: text(data.checkOut, 10),
+        preferredDate: text(data.preferredDate, 10), partySize: text(data.partySize, 2),
+        message: text(data.notes, 1300),
+      });
+      if (!requestNotes.ok) return json({ error: requestNotes.error }, 400);
+      const notes = text(requestNotes.notes, 1500);
+      if (data.consent !== true) return json({ error: 'Please confirm that your contact details, message, and any requested dates or party size may be stored for this inquiry and shared with an approved host account where connected.' }, 400);
+      if (name.length < 2 || !validEmail(email, 254)) return json({ error: 'Enter your name and a valid email address.' }, 400);
+      const partnerId = profile.partner_id || null;
+      const submitted = { name, email, destination: profile.listing_title, timing, notes, partnerId };
+      const visibility = partnerId
+        ? 'It remains available to the approved host account for this listing and to authorized Luxentia reviewers.'
+        : 'It remains in Luxentia’s private concierge inbox; no host account is connected to this listing.';
+      const duplicateMessage = `${visibility} No availability was checked and no booking, email to the host, or payment was created.`;
       if (submissionKey) {
         const existing = await findInquiryBySubmissionKey(env, submissionKey);
         if (existing) return replayInquiry(existing, submitted, duplicateMessage, { businessName: profile.business_name });
       }
       const now = new Date();
       if (!await consumeIpRateLimit(env, request, 'directory-inquiry-ip', DIRECTORY_IP_LIMIT, '', now)) return json({ error: 'Too many inquiries from this network. Please try again later.' }, 429);
-      if (!await consumeIpRateLimit(env, request, 'directory-listing', DIRECTORY_LISTING_LIMIT, profile.id, now)) return json({ error: 'Too many recent inquiries for this listing. Please try again later.' }, 429);
+      if (!await consumeIpRateLimit(env, request, 'directory-listing', DIRECTORY_LISTING_LIMIT, partnerId || profile.listing_id, now)) return json({ error: 'Too many recent inquiries for this listing. Please try again later.' }, 429);
       const id = crypto.randomUUID();
       const nowIso = now.toISOString();
-      const eligibleListing = `FROM partner_submissions p
-        JOIN listings l ON l.partner_submission_id = p.id AND l.status = 'published' AND l.is_placeholder = 0
+      const eligibleListing = `FROM listings l
         JOIN businesses b ON b.id = l.business_id AND b.status = 'approved' AND b.is_placeholder = 0
-          AND b.partner_submission_id = p.id
-        WHERE p.id = ? AND p.request_type = 'new_business' AND p.status = 'approved' AND p.listing_title != ''
+        LEFT JOIN partner_submissions p ON p.id = l.partner_submission_id
+        WHERE l.id = ? AND p.id IS ? AND l.status = 'published' AND l.is_placeholder = 0
           AND ${PUBLIC_LISTING_ELIGIBILITY}`;
       const insert = submissionKey
         ? env.DB.prepare(`INSERT OR IGNORE INTO inquiries (id, name, email, destination, timing, notes, consent_at, created_at, partner_id, intake_key)
@@ -536,8 +560,8 @@ export function createHostApi(deps) {
         : env.DB.prepare(`INSERT INTO inquiries (id, name, email, destination, timing, notes, consent_at, created_at, partner_id)
           SELECT ?, ?, ?, l.title, ?, ?, ?, ?, p.id ${eligibleListing}`);
       const inserted = submissionKey
-        ? await insert.bind(id, name, email, timing, notes, nowIso, nowIso, submissionKey, profile.id).run()
-        : await insert.bind(id, name, email, timing, notes, nowIso, nowIso, profile.id).run();
+        ? await insert.bind(id, name, email, timing, notes, nowIso, nowIso, submissionKey, profile.listing_id, partnerId).run()
+        : await insert.bind(id, name, email, timing, notes, nowIso, nowIso, profile.listing_id, partnerId).run();
       if (submissionKey && inserted.meta?.changes !== 1) {
         const existing = await findInquiryBySubmissionKey(env, submissionKey);
         if (existing) return replayInquiry(existing, submitted, duplicateMessage, { businessName: profile.business_name });
@@ -546,7 +570,7 @@ export function createHostApi(deps) {
       if (!submissionKey && inserted.meta?.changes !== 1) return json({ error: 'That approved listing is not available.' }, 404);
       const emailConfirmation = await sendInquiryConfirmation(env, { id, name, email, destination: profile.listing_title });
       return json({ ok: true, reference: id, status: 'new', businessName: profile.business_name, emailConfirmation: emailConfirmation.status,
-        message: `Your message is in Luxentia’s concierge inbox and is available to ${profile.business_name} in its host account. Response window: within 24 hours. This is not a booking or an availability confirmation.` }, 201);
+        message: `Your request is in Luxentia’s private inquiry queue. ${visibility} No live availability was checked; this is not a reservation, booking confirmation, or payment.` }, 201);
     }
 
     return null;

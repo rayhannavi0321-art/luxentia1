@@ -101,13 +101,9 @@ with sync_playwright() as playwright:
         raise AssertionError('The hydrated listing Open Graph URL did not remove its trailing slash and query string.')
     if page.evaluate('document.documentElement.scrollWidth > document.documentElement.clientWidth'):
         raise AssertionError('The listing detail overflows horizontally at 390px.')
-    page.locator('#send-inquiry').click()
-    page.wait_for_url('**/contact?*', timeout=10000)
-    if page.locator('#contact-destination').input_value() != 'Amalfi Coast':
-        raise AssertionError('The inquiry handoff did not preserve its destination context.')
-    notes = page.locator('textarea[name="notes"]').input_value()
-    if 'amalfi-sample-cliffside-stay' not in notes:
-        raise AssertionError('The inquiry handoff did not prefill the listing slug.')
+    expect(page.locator('#send-inquiry')).to_be_hidden()
+    expect(page.locator('#listing-inquiry-form')).to_be_hidden()
+    expect(page.locator('#placeholder-inquiry-note')).to_be_visible()
 
     experience_path = '/experiences/maldives-sample-manta-watch'
     response = page.goto(f'{base}{experience_path}', wait_until='networkidle')
@@ -116,6 +112,47 @@ with sync_playwright() as playwright:
     expect(page.locator('#listing-kind')).to_have_text('Experience', timeout=10000)
     if 'Maldives' not in page.locator('#listing-destination').inner_text():
         raise AssertionError('The experience page did not load data for its path slug.')
+
+    synthetic_listing = {
+        'id': 'synthetic-listing-id', 'slug': 'synthetic-stay', 'title': 'Synthetic Test Stay', 'type': 'stay',
+        'summary': 'Synthetic local-only listing used to test the inquiry form.',
+        'description': 'This synthetic listing is used only by a browser regression test.',
+        'destination': {'name': 'Ubud', 'country': 'Indonesia'}, 'business': {'name': 'Synthetic Local Host', 'website': ''},
+        'isPlaceholder': False, 'isVerified': False, 'media': [], 'tags': [], 'moods': [], 'mapPrecision': 'destination',
+    }
+    listing_detail_html = (Path(__file__).resolve().parents[1] / 'public' / 'listing-detail.html').read_text()
+    page.route(f'{base}/stays/synthetic-stay',
+               lambda route: route.fulfill(status=200, content_type='text/html', body=listing_detail_html))
+    page.route(f'{base}/api/directory/listings/synthetic-stay',
+               lambda route: route.fulfill(status=200, content_type='application/json', body=json.dumps({'listing': synthetic_listing})))
+    submitted_requests = []
+    def mock_inquiry(route):
+        submitted_requests.append(json.loads(route.request.post_data or '{}'))
+        route.fulfill(status=201, content_type='application/json', body=json.dumps({
+            'ok': True, 'reference': 'synthetic-local-reference', 'emailConfirmation': 'disabled',
+            'message': 'Your request is in Luxentia’s private inquiry queue. No live availability was checked; this is not a reservation, booking confirmation, or payment.',
+        }))
+    page.route(f'{base}/api/directory/listings/synthetic-stay/inquiries', mock_inquiry)
+    synthetic_page = page.goto(f'{base}/stays/synthetic-stay', wait_until='networkidle')
+    if not synthetic_page or synthetic_page.status != 200:
+        raise AssertionError('The synthetic real listing detail did not load.')
+    expect(page.locator('#listing-inquiry-form')).to_be_visible(timeout=10000)
+    page.locator('#listing-inquiry-name').fill('Synthetic Traveler')
+    page.locator('#listing-inquiry-email').fill('traveler@example.test')
+    page.locator('#request-check-in').fill('2030-02-10')
+    page.locator('#request-check-out').fill('2030-02-14')
+    page.locator('#request-stay-party-size').fill('3')
+    page.locator('#listing-inquiry-message').fill('Please tell me more about this synthetic stay and its location.')
+    page.locator('#listing-inquiry-consent').check()
+    page.locator('#listing-inquiry-submit').click()
+    expect(page.locator('#listing-inquiry-status')).to_contain_text('not a reservation', timeout=10000)
+    if len(submitted_requests) != 1:
+        raise AssertionError('The request form did not submit exactly once to the mocked local endpoint.')
+    request_payload = submitted_requests[0]
+    if request_payload.get('checkIn') != '2030-02-10' or request_payload.get('checkOut') != '2030-02-14' or request_payload.get('partySize') != '3':
+        raise AssertionError('The stay request did not carry the chosen dates and guest count.')
+    if request_payload.get('consent') is not True or 'synthetic stay' not in request_payload.get('notes', '').lower():
+        raise AssertionError('The stay request omitted the user’s message or consent.')
 
     for path in ['/stays', '/experiences', '/about', '/contact', '/faq', '/terms']:
         result = page.goto(f'{base}{path}', wait_until='networkidle')

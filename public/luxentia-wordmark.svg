@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 90" role="img" aria-labelledby="title desc">
+  <title id="title">Luxentia</title>
+  <desc id="desc">Luxentia wordmark with a refined horizon and north-star emblem.</desc>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="43" cy="45" r="33" stroke="#c6a878" stroke-width="1.6"/>
+    <path d="M22 53h42M28 53c3.2-10.5 8-19 15-26 6 7.5 10.8 16 14 26" stroke="#f6f3ec" stroke-width="1.6"/>
+    <path d="M43 16v11m-4-6 4-5 4 5" stroke="#c6a878" stroke-width="1.8"/>
+    <circle cx="43" cy="53" r="1.7" fill="#c6a878" stroke="none"/>
+  </g>
+  <text x="87" y="47" fill="#f6f3ec" font-family="Georgia, 'Times New Roman', serif" font-size="38" letter-spacing="3.4">LUXENTIA</text>
+  <text x="90" y="69" fill="#d8d2c4" font-family="Arial, Helvetica, sans-serif" font-size="10.5" letter-spacing="2.25">A FINER WAY TO WANDER</text>
+</svg>

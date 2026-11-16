@@ -108,8 +108,8 @@ async function main() {
   const privacyDraft = await readFile(path.join(root, 'docs', 'privacy-draft.html'), 'utf8');
   assert.match(privacyDraft, /<meta name="robots" content="noindex, nofollow">/,
     'The local privacy draft remains explicitly noindex and unpublished.');
-  assert.match(privacyDraft, /sent to the business named on that listing/,
-    'The privacy draft discloses that directory inquiries are sent to the host business.');
+  assert.match(privacyDraft, /approved business host account only where one is connected/,
+    'The privacy draft qualifies host sharing on a connected approved account.');
   const contactPage = await readFile(path.join(root, 'public', 'contact.html'), 'utf8');
   assert.match(contactPage, /rayhanpatel9898@gmail\.com/);
   assert.doesNotMatch(contactPage, /rayhannavi0321@gmail\.com/);

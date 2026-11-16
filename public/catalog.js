@@ -339,12 +339,102 @@ async function saveTrip({ destination, style, button, status }) {
     status.textContent = `Could not save your trip yet. ${error.message}`;
   } finally { button.disabled = button.textContent === 'Saved to trip'; }
 }
-function listingInquiryUrl(listing) {
-  const query = new URLSearchParams();
-  if (listing.destination?.name) query.set('destination', listing.destination.name);
-  if (listing.title) query.set('listing', listing.title);
-  if (listing.slug) query.set('listingSlug', listing.slug);
-  return `/contact?${query.toString()}`;
+function localToday() {
+  const date = new Date();
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+}
+function setupListingInquiry(listing) {
+  const form = $('#listing-inquiry-form');
+  const isPlaceholder = listing.isPlaceholder === true;
+  const topLink = $('#send-inquiry');
+  const placeholderNote = $('#placeholder-inquiry-note');
+  form.hidden = isPlaceholder;
+  topLink.hidden = isPlaceholder;
+  placeholderNote.hidden = !isPlaceholder;
+  if (isPlaceholder) return;
+
+  const isStay = listing.type === 'stay';
+  $('#stay-request-fields').hidden = !isStay;
+  $('#experience-request-fields').hidden = isStay;
+  $('#inquiry-intro').textContent = isStay
+    ? 'Ask about a stay by sharing the dates and guest count you prefer. Your inquiry goes to Luxentia for review and to the approved host account where connected. No availability is checked, and this is not a reservation or payment.'
+    : 'Ask about an experience by sharing a preferred date and party size. Your inquiry goes to Luxentia for review and to the approved host account where connected. No schedule or capacity is checked, and this is not a booking or payment.';
+  $('#listing-inquiry-submit').textContent = isStay ? 'Ask about these dates' : 'Ask about this date';
+
+  const today = localToday();
+  const checkIn = $('#request-check-in');
+  const checkOut = $('#request-check-out');
+  const preferredDate = $('#request-preferred-date');
+  const stayPartySize = $('#request-stay-party-size');
+  const activityPartySize = $('#request-party-size');
+  [checkIn, checkOut, preferredDate].forEach(input => { input.min = today; });
+  const syncCheckoutMin = () => { checkOut.min = checkIn.value || today; };
+  checkIn.addEventListener('input', syncCheckoutMin);
+  checkIn.addEventListener('change', syncCheckoutMin);
+
+  let submissionKey = crypto.randomUUID();
+  let submissionFingerprint = '';
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    const status = $('#listing-inquiry-status');
+    const hasStayDetails = Boolean(checkIn.value || checkOut.value || stayPartySize.value);
+    const hasActivityDetails = Boolean(preferredDate.value || activityPartySize.value);
+    const requestComplete = isStay
+      ? (!hasStayDetails || Boolean(checkIn.value && checkOut.value && stayPartySize.value))
+      : (!hasActivityDetails || Boolean(preferredDate.value && activityPartySize.value));
+    if (!requestComplete) {
+      status.textContent = isStay
+        ? 'Add check-in, check-out, and guest count together, or leave all three blank.'
+        : 'Add both a preferred date and party size, or leave both blank.';
+      status.className = 'form-status error';
+      return;
+    }
+    if (isStay && checkIn.value && checkOut.value <= checkIn.value) {
+      status.textContent = 'Check-out must be after check-in.';
+      status.className = 'form-status error';
+      return;
+    }
+
+    const submit = $('#listing-inquiry-submit');
+    const payload = {
+      name: $('#listing-inquiry-name').value.trim(),
+      email: $('#listing-inquiry-email').value.trim(),
+      notes: $('#listing-inquiry-message').value.trim(),
+      consent: $('#listing-inquiry-consent').checked,
+      websiteHoneypot: $('#listing-inquiry-website').value,
+      checkIn: isStay ? checkIn.value : '',
+      checkOut: isStay ? checkOut.value : '',
+      preferredDate: isStay ? '' : preferredDate.value,
+      partySize: isStay ? stayPartySize.value : activityPartySize.value,
+    };
+    const fingerprint = JSON.stringify(payload);
+    if (submissionFingerprint && submissionFingerprint !== fingerprint) submissionKey = crypto.randomUUID();
+    submissionFingerprint = fingerprint;
+    payload.submissionKey = submissionKey;
+    submit.disabled = true;
+    status.textContent = 'Sending your private inquiry…';
+    status.className = 'form-status';
+    try {
+      const response = await fetch(`/api/directory/listings/${encodeURIComponent(listing.slug)}/inquiries`, {
+        method: 'POST', headers: { Accept: 'application/json', 'Content-Type': 'application/json' }, body: JSON.stringify(payload),
+      });
+      let result = {};
+      try { result = await response.json(); } catch {}
+      if (!response.ok) throw new Error(result.error || `Request failed (${response.status}).`);
+      window.LuxentiaAnalytics?.track('inquiry', 'listing');
+      form.reset();
+      syncCheckoutMin();
+      submissionKey = crypto.randomUUID();
+      submissionFingerprint = '';
+      const emailNote = result.emailConfirmation === 'sent' ? ' A receipt email was sent.' : ' No receipt email was sent.';
+      status.textContent = `${result.message || 'Your note is in Luxentia’s private inquiry queue.'}${result.reference ? ` Reference: ${result.reference}.` : ''}${emailNote}`;
+      status.className = 'form-status';
+    } catch (error) {
+      status.textContent = error.message || 'The inquiry could not be sent. Please try again.';
+      status.className = 'form-status error';
+    } finally { submit.disabled = false; }
+  });
 }
 function renderListingGallery(container, listing) {
   container.replaceChildren();
@@ -467,11 +557,7 @@ function applyListingDetail(listing) {
     website.hidden = true;
     $('#business-name').textContent = isPlaceholder ? 'Placeholder host — not a real business.' : (business?.name || 'Business website not provided.');
   }
-  const contactUrl = listingInquiryUrl(listing);
-  const inquiryButton = $('#send-inquiry');
-  inquiryButton.href = contactUrl;
-  const bottomInquiry = $('#inquiry-link');
-  if (bottomInquiry) bottomInquiry.href = contactUrl;
+  setupListingInquiry(listing);
   const saveButton = $('#save-to-trip');
   const saveStatus = $('#save-status');
   saveButton.disabled = isPlaceholder;
