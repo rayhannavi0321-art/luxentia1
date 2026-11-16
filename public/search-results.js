@@ -258,15 +258,21 @@ function destinationOptions(listings) {
   return [...found.values()].sort((a, b) => String(a.name).localeCompare(String(b.name), undefined, { sensitivity: 'base' }));
 }
 
-function buildEmptyState({ hasCatalog, filters, onClear }) {
+export function emptyStateMessage(listings, filters = {}) {
+  const catalog = Array.isArray(listings) ? listings : [];
+  if (!catalog.length) return 'Luxentia’s public directory has no published listings available right now.';
+  const onlyPlaceholders = catalog.every(item => item?.isPlaceholder === true);
+  if (!onlyPlaceholders) return 'Try another destination or mood, or clear a filter. This directory does not check date availability.';
+  return filters.mood === 'family'
+    ? 'No fictional sample listings are tagged for family travel. Try another mood or clear your filters; samples do not represent live inventory.'
+    : 'Try another destination or mood, or clear a filter to see more. The current catalogue is fictional and does not represent live inventory.';
+}
+
+function buildEmptyState({ listings, filters, onClear }) {
+  const hasCatalog = Array.isArray(listings) && listings.length > 0;
   const panel = element('div', 'search-empty');
   panel.append(element('h2', '', hasCatalog ? 'No matches just yet.' : 'There are no published listings yet.'));
-  const message = hasCatalog
-    ? (filters.mood === 'family'
-      ? 'Nothing in the current sample catalogue is tagged for family travel. Try another mood or clear your filters.'
-      : 'Try another destination or mood, or clear a filter to see more. The current sample entries are fictional and do not represent live inventory.')
-    : 'Luxentia’s public directory has no published listings available right now.';
-  panel.append(element('p', '', message));
+  panel.append(element('p', '', emptyStateMessage(listings, filters)));
   if (hasCatalog) {
     const clear = element('button', 'button', 'Clear filters');
     clear.type = 'button';
@@ -421,7 +427,7 @@ function mapPage() {
     results.replaceChildren();
     if (!ordered.length) {
       results.append(buildEmptyState({
-        hasCatalog: state.allListings.length > 0,
+        listings: state.allListings,
         filters: state.filters,
         onClear: clearFilters,
       }));

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { buildListingIdeaPayload, filterListings, listingImagePresentation, sortListings, tilePoint } from '../public/search-results.js';
+import { buildListingIdeaPayload, emptyStateMessage, filterListings, listingImagePresentation, sortListings, tilePoint } from '../public/search-results.js';
 
 const sample = [
   {
@@ -48,6 +48,19 @@ assert.equal(filterListings(sample, { mood: 'foodie' })[0].slug, 'ubud-supper', 
 assert.equal(filterListings(sample, { mood: 'adventurous' })[0].slug, 'maldives-snorkel', 'adventurous mood filter works');
 assert.equal(filterListings(sample, { mood: 'family' }).length, 0, 'empty mood filters do not fabricate matches');
 assert.equal(filterListings(sample, { type: 'tour' }).length, 0, 'empty type filters do not fabricate matches');
+
+const fictionalCatalog = [{ slug: 'synthetic-sample', isPlaceholder: true }];
+const publishedCatalog = [{ slug: 'synthetic-published', isPlaceholder: false }];
+assert.match(emptyStateMessage(fictionalCatalog, { mood: 'family' }), /fictional sample listings.*do not represent live inventory/i,
+  'placeholder-only family empty state explains that samples are fictional');
+assert.match(emptyStateMessage(publishedCatalog, { mood: 'family' }), /Try another destination or mood.*does not check date availability/i,
+  'published-listing empty state offers useful next steps without calling inventory fictional');
+assert.doesNotMatch(emptyStateMessage(publishedCatalog, { mood: 'family' }), /sample|fictional/i,
+  'published-listing empty state does not imply real places are samples');
+assert.doesNotMatch(emptyStateMessage([...fictionalCatalog, ...publishedCatalog], { mood: 'family' }), /sample|fictional/i,
+  'mixed catalogs do not mislabel published listings as fictional samples');
+assert.match(emptyStateMessage([], {}), /no published listings available/i,
+  'empty directory retains its no-published-listings message');
 
 const editorial = sortListings(sample).map(item => item.slug);
 assert.deepEqual(editorial, ['amalfi-stay', 'maldives-snorkel', 'ubud-supper'], 'default editorial sequence uses explicit destination/type rules');
