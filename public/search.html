@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#18251f">
+  <meta name="robots" content="noindex, follow">
+  <meta name="description" content="Explore Luxentia places by destination, type and travel mood.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Find your kind of escape — Luxentia">
+  <meta property="og:description" content="Explore places by destination, type and mood.">
+  <meta property="og:url" content="https://luxentia.getluxentia.workers.dev/search">
+  <link rel="canonical" href="https://luxentia.getluxentia.workers.dev/search">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/_asset-versions/422b28abf9d5d74eb95051bf6564900931dac68b490448797cc924c1e8fc78dd/editorial.css">
+  <link rel="stylesheet" href="/_asset-versions/74ff4d30c29f3f91f3991c7ccd7db5129b36b02e831ed8f53a4b8034266aa9ad/catalog.css">
+  <link rel="stylesheet" href="/_asset-versions/8bc4d7b6baf495f77b5db6d78831536380cb43389f19ee25ce25735369ff2db0/search.css">
+  <title>Find your kind of escape — Luxentia</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to results</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="Luxentia home"><strong>LUXENTIA</strong><span>A finer way to wander</span></a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/destinations">Destinations</a><a href="/stays">Stays</a><a href="/experiences">Experiences</a><a href="/about">About</a><a href="/contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <section class="page-hero search-hero">
+    <div class="page-hero-inner">
+      <p class="eyebrow">A place that feels like you</p>
+      <h1>Find your kind of escape.</h1>
+      <p class="lead">Explore the Luxentia directory by destination, kind of place and mood. Search filters update this shareable link as you go.</p>
+    </div>
+  </section>
+  <main id="main" class="page-main catalog-page search-main">
+    <section class="sample-notice" id="sample-notice" aria-live="polite">
+      <strong>Sample catalogue</strong>
+      <span>The current Phase 1 entries are fictional placeholder listings—not real places, offers, businesses or verified hosts. No live availability, booking or payment checkout is connected here.</span>
+    </section>
+    <form class="search-filters" id="search-filters" action="/search" method="get" aria-label="Filter directory results">
+      <div class="filter-field destination-filter">
+        <label for="filter-destination">Destination</label>
+        <input id="filter-destination" name="destination" list="search-destinations" placeholder="Anywhere" autocomplete="off">
+        <datalist id="search-destinations"></datalist>
+      </div>
+      <div class="filter-field">
+        <label for="filter-type">Kind of place</label>
+        <select id="filter-type" name="type">
+          <option value="">All types</option>
+          <option value="stay">Stay</option>
+          <option value="experience">Experience</option>
+          <option value="dining">Dining</option>
+          <option value="tour">Tour</option>
+        </select>
+      </div>
+      <div class="filter-field">
+        <label for="filter-mood">Mood</label>
+        <select id="filter-mood" name="mood">
+          <option value="">Any mood</option>
+          <option value="quiet">Quiet</option>
+          <option value="romantic">Romantic</option>
+          <option value="family">Family</option>
+          <option value="adventurous">Adventurous</option>
+          <option value="foodie">Foodie</option>
+          <option value="wellness">Wellness</option>
+        </select>
+      </div>
+      <div class="filter-field">
+        <label for="filter-sort">Sort by</label>
+        <select id="filter-sort" name="sort">
+          <option value="editorial">Destination &amp; type order</option>
+          <option value="title">Name A–Z</option>
+        </select>
+      </div>
+      <div class="filter-field date-filter">
+        <label for="filter-date">Planning date <span>(optional)</span></label>
+        <input id="filter-date" name="date" type="date">
+        <small>A planning note only—not availability.</small>
+      </div>
+      <div class="filter-actions">
+        <button class="button dark" type="submit">Update results <span aria-hidden="true">→</span></button>
+        <button class="text-button" id="clear-filters" type="button">Clear filters</button>
+      </div>
+    </form>
+
+    <div class="results-toolbar">
+      <p id="results-status" role="status" aria-live="polite" aria-busy="true">Loading the directory…</p>
+      <div class="view-switch" role="group" aria-label="Choose results view">
+        <button type="button" class="view-button" data-view="list" aria-pressed="true">List</button>
+        <button type="button" class="view-button" data-view="map" aria-pressed="false">Map</button>
+      </div>
+    </div>
+    <p class="ranking-note">Default order follows a fixed destination and listing-type sequence, then sorts by name. No result is ranked or boosted by payment.</p>
+    <p class="availability-note">Dates are planning notes only. Live inventory, reservations and payment checkout are not connected yet.</p>
+    <p class="date-note" id="date-note" hidden></p>
+
+    <section id="search-results" class="catalog-grid search-results" aria-label="Directory results" aria-live="polite" aria-busy="true">
+      <p class="catalog-note">Loading sample listings. These entries are fictional and not bookable.</p>
+    </section>
+
+    <section id="map-view" class="map-view" aria-label="Map results" hidden>
+      <div class="map-head">
+        <div>
+          <h2>Places on the map</h2>
+          <p>Pins mark approximate destination areas only—not a property, business or venue location.</p>
+        </div>
+        <div class="map-controls" role="group" aria-label="Map zoom controls">
+          <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+          <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+        </div>
+      </div>
+      <div id="map-stage" class="map-stage" role="region" aria-label="OpenStreetMap with approximate destination markers" data-tile-template="https://tile.openstreetmap.org/{z}/{x}/{y}.png" tabindex="0">
+        <div id="map-tiles" class="map-tiles" aria-hidden="true"></div>
+        <div id="map-pins" class="map-pins" aria-label="Approximate destination markers"></div>
+        <div class="map-attribution"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" referrerpolicy="strict-origin-when-cross-origin">© OpenStreetMap contributors</a><span> · </span><a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener noreferrer" referrerpolicy="strict-origin-when-cross-origin">Report a map issue</a></div>
+      </div>
+      <p class="map-policy-note">Map tiles are loaded only for the visible map area. OpenStreetMap’s community tile service is best-effort and has no availability guarantee.</p>
+    </section>
+    <p id="share-status" class="share-status" role="status" aria-live="polite"></p>
+    <button class="share-button" id="copy-search-link" type="button">Copy this search link</button>
+    <a class="back-link search-back" href="/">Back to Luxentia home ↗</a>
+  </main>
+  <footer class="site-footer"><div class="site-footer-inner"><span>© 2026 Luxentia · A finer way to wander</span><nav class="footer-links" aria-label="Footer"><a href="/about">About</a><a href="/contact">Contact</a><a href="/faq">FAQ</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a></nav></div></footer>
+  <script src="/_asset-versions/4f3f50c06371dd40a2581dc7135ead779fcff1c62296c1d9066c9665dd8bfb6a/analytics.js" defer></script>
+  <script src="/_asset-versions/c9201591316921a0d018b705f4ad0fe3cf22cb6909d844f5cbb0ed54730327d4/notebook-key.js" defer></script>
+  <script type="module" src="/_asset-versions/6fb7a44e5e120bf0a99238e197dafddee28db8c5533e165859ad71f0345bd231/search-results.js"></script>
+  <script src="/_asset-versions/da43351c2cbd4899120d052c7f822ee4766acb265b35cd2607423f55184bd95b/cookie-consent.js" defer></script>
+</body>
+</html>

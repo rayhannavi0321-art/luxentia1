@@ -1,0 +1,15 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "luxentia-traveler-profile-test",
+  "main": "./traveler_profile_test_worker.js",
+  "compatibility_date": "2025-09-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "luxentia-traveler-profile-test",
+      "database_id": "00000000-0000-0000-0000-000000000002",
+      "migrations_dir": "../migrations"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+// Local development only. The Supabase URL and D1 ID are inert placeholders; supply private local values before enabling auth.
+// REVIEW_PROOF_HASH_SECRET is intentionally absent from tracked config and the current .dev.vars.
+// Review invite creation, redemption, submission, and proof-matching approval fail closed until a distinct local secret binding is configured.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "luxentia-local-replacement",
+  "main": "src/worker.js",
+  "compatibility_date": "2025-09-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "vars": {
+    "REVIEWER_EMAIL": "rayhanpatel9898@gmail.com",
+    "RETENTION_POLICY": "no limit",
+    "SUPABASE_URL": "https://supabase-project.invalid",
+    "SUPABASE_REDIRECT_ALLOWLIST": "http://localhost:8787",
+    "SUPABASE_EMAIL_LINK_ENABLED": "true",
+    "SUPABASE_GOOGLE_ENABLED": "false",
+    "SUPABASE_TRAVELER_AUTH_ENABLED": "false",
+    "LISTING_FEE_INR": "",
+    "LISTING_TERM_MONTHS": "12",
+    "BUSINESS_BILLING_MODE": "local_mock",
+    "HOST_WEBAUTHN_RP_ID": "localhost",
+    "HOST_WEBAUTHN_ORIGIN": "http://localhost:8787"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "luxentia-local-replacement",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "REVIEW_PHOTOS",
+      "bucket_name": "luxentia-review-photos-local"
+    }
+  ],
+  "observability": { "enabled": true }
+}

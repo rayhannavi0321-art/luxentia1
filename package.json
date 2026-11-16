@@ -1,0 +1,52 @@
+{
+  "name": "luxentia-local-replacement",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build:auth": "node ./scripts/build-traveler-auth.mjs",
+    "dev": "wrangler dev --local --config wrangler.local.jsonc",
+    "db:local:apply": "wrangler d1 migrations apply DB --local --config wrangler.local.jsonc",
+    "backup:local-d1": "node ./scripts/backup-local-d1.mjs",
+    "check:health:local": "node ./scripts/check-health.mjs",
+    "test:api": "node ./tests/smoke.mjs",
+    "test:traveler-api": "node ./tests/traveler_api_unit.mjs",
+    "test:traveler-account-deletion-browser": "python3 ./tests/traveler_account_deletion_browser.py",
+    "test:traveler-auth-config": "node ./tests/traveler_auth_config.test.mjs",
+    "test:traveler-auth-browser": "python3 ./tests/traveler_auth_browser_test.py",
+    "test:legacy-notebook-isolated": "node ./tests/legacy_notebook_isolated.mjs",
+    "test:traveler-profile-isolated": "node ./tests/traveler_profile_isolated.mjs",
+    "test:traveler-reviews-isolated": "node ./tests/traveler_reviews_isolated.test.mjs",
+    "test:traveler-browser": "python3 ./tests/traveler_browser_smoke.py",
+    "test:phase3-email-state": "node ./tests/phase3_email_state.test.mjs && node ./tests/resend_email_sender.test.mjs && node ./tests/newsletter_api_isolated.mjs",
+    "test:browser": "python3 ./tests/browser_smoke.py",
+    "test:inquiry-browser": "python3 ./tests/inquiry_retry_browser.py",
+    "test:directory-api": "node ./tests/directory_api_isolated.mjs",
+    "test:directory-browser": "python3 ./tests/directory_admin_browser.py",
+    "test:directory-public": "python3 ./tests/directory_public_browser.py",
+    "test:phase4-reviews": "node ./tests/review_api_isolated.mjs",
+    "test:phase4-public-routes": "node ./tests/phase4_public_routes_isolated.mjs",
+    "test:phase4": "npm run test:phase4-reviews && npm run test:phase4-public-routes && node ./tests/review_photo_no_binding_isolated.mjs",
+    "test:analytics-consent": "node ./tests/analytics_consent.test.mjs",
+    "test:phase5": "npm run test:analytics-consent && node ./tests/phase5_worker_isolated.mjs",
+    "test:phase6": "node ./tests/phase6_worker_isolated.mjs",
+    "test:closed-inquiry-compat": "node ./tests/closed_inquiry_compat_isolated.mjs",
+    "test:phase7": "node ./tests/phase7_body_limits.mjs && node ./tests/phase7_security_headers.test.mjs && node ./tests/sitemap_isolated.mjs && node ./tests/phase5_worker_isolated.mjs && node ./tests/traveler_profile_isolated.mjs",
+    "test:cleanup": "wrangler d1 execute DB --local --config wrangler.local.jsonc --command \"DELETE FROM host_passkey_challenges; DELETE FROM host_login_limits\""
+  },
+  "devDependencies": {
+    "wrangler": "4.158.0"
+  },
+  "dependencies": {
+    "@simplewebauthn/browser": "14.0.0",
+    "@simplewebauthn/server": "14.1.0",
+    "@supabase/supabase-js": "2.119.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "workerd@1.20261104.1": true
+  }
+}

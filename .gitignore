@@ -1,0 +1,10 @@
+node_modules/
+.wrangler/
+.local-backups/
+.env
+.env.*
+!.env.example
+.dev.vars
+*.log
+__pycache__/
+.DS_Store

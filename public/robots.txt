@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /admin-directory
+Sitemap: https://luxentia.getluxentia.workers.dev/sitemap.xml

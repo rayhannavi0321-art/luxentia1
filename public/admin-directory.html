@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Directory administration | Luxentia</title>
+  <meta name="description" content="Private Luxentia directory administration.">
+  <style>
+    :root{color-scheme:light;--ink:#203b35;--muted:#61736b;--paper:#f6f3ec;--card:#fffefa;--line:#d7d9cf;--accent:#796346;--warn:#843a2c;--ok:#315b46;font:16px/1.5 Georgia,'Times New Roman',serif}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink)}header{padding:1rem max(1rem,calc((100vw - 1100px)/2));background:#203b35;color:#f6f3ec}header a{color:inherit}main{max-width:1100px;margin:auto;padding:2rem 1rem 4rem}h1,h2,h3{line-height:1.2}h1{font-size:clamp(2rem,5vw,3rem);margin:.2rem 0 .5rem}h2{font-size:1.55rem}h3{font-size:1.15rem}p{max-width:75ch}.eyebrow{text-transform:uppercase;letter-spacing:.12em;font:600 .75rem/1.4 Arial,sans-serif;color:var(--accent)}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.25rem;margin:1rem 0;box-shadow:0 8px 26px #283a3010}.notice{border-left:4px solid var(--accent);padding:.7rem 1rem;background:#f0ece3}.warning{color:var(--warn)}.success{color:var(--ok)}.status{min-height:1.6rem;color:var(--muted)}.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}.field{display:grid;gap:.35rem;margin:.7rem 0}.field label{font:600 .88rem/1.4 Arial,sans-serif}.field input,.field select,.field textarea{width:100%;border:1px solid #b7beb6;border-radius:8px;padding:.7rem .75rem;background:white;color:#203b35;font:1rem/1.4 Arial,sans-serif}.field textarea{min-height:100px;resize:vertical}.field small{color:var(--muted);font: .82rem/1.4 Arial,sans-serif}.actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}.button,button{cursor:pointer;border:1px solid var(--ink);border-radius:999px;padding:.7rem 1.1rem;background:var(--ink);color:white;font:600 .9rem Arial,sans-serif}.button.secondary,button.secondary{background:transparent;color:var(--ink)}button.reject{background:var(--warn);border-color:var(--warn)}button:disabled{opacity:.55;cursor:wait}.panel[hidden],section[hidden]{display:none}.list{display:grid;gap:.6rem}.item{display:flex;justify-content:space-between;align-items:center;gap:1rem;width:100%;text-align:left;background:#fffefa;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem}.item small{display:block;color:var(--muted);font-weight:400}.badge{font:600 .73rem Arial,sans-serif;text-transform:uppercase;letter-spacing:.05em;background:#ece8df;border-radius:999px;padding:.3rem .55rem;white-space:nowrap}.row-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}.submissions{display:grid;gap:.9rem}.submission{border:1px solid var(--line);border-radius:10px;padding:1rem;background:#fff}.submission dl{display:grid;grid-template-columns:minmax(110px,160px) 1fr;gap:.2rem .7rem;font: .9rem/1.45 Arial,sans-serif}.submission dt{color:var(--muted)}.submission dd{margin:0;overflow-wrap:anywhere}.check{display:flex;align-items:center;gap:.55rem;margin:.5rem 0;font:600 .9rem Arial,sans-serif}.check input{width:auto}.small{font: .84rem/1.45 Arial,sans-serif;color:var(--muted)}@media(max-width:600px){main{padding-top:1.25rem}.item{align-items:flex-start}.submission dl{grid-template-columns:1fr}.submission dd{margin-bottom:.5rem}}
+  </style>
+</head>
+<body>
+  <header><a href="/" aria-label="Luxentia home">Luxentia</a> <span aria-hidden="true"> / </span> Private directory administration</header>
+  <main>
+    <p class="eyebrow">Internal tools</p>
+    <h1>Directory administration</h1>
+    <p class="notice">This area uses the existing shared reviewer key. It is one shared admin key, not individual accounts. The key stays in this page's memory only and is cleared when you lock or leave the page. Partner approval creates a draft listing; publication is a separate step.</p>
+
+    <section id="login-panel" class="card">
+      <h2>Unlock directory tools</h2>
+      <form id="login-form">
+        <div class="field"><label for="admin-key">Shared reviewer key</label><input id="admin-key" type="password" autocomplete="off" required></div>
+        <div class="actions"><button id="login-button" type="submit">Unlock</button></div>
+        <p id="login-status" class="status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <div id="admin-panel" class="panel" hidden>
+      <div class="actions"><button id="lock-button" class="secondary" type="button">Lock and clear key</button><button id="new-listing" type="button">Create listing</button></div>
+      <p id="admin-status" class="status" role="status" aria-live="polite"></p>
+
+      <section class="card">
+        <div class="row-head"><div><p class="eyebrow">Partner intake</p><h2>Pending partner applications</h2></div><button id="refresh-submissions" class="secondary" type="button">Refresh</button></div>
+        <div id="submission-queue" class="submissions"><p class="small">Unlock the tools to load submissions.</p></div>
+      </section>
+
+      <section class="card">
+        <div class="row-head"><div><p class="eyebrow">Inventory</p><h2>Listings</h2></div><div class="field"><label for="listing-filter">Show</label><select id="listing-filter"><option value="all">All statuses</option><option value="draft">Draft</option><option value="published">Published</option><option value="archived">Archived</option></select></div></div>
+        <div id="listing-list" class="list"><p class="small">Loading listings…</p></div>
+      </section>
+
+      <section id="editor" class="card" hidden>
+        <p class="eyebrow">Listing editor</p><h2 id="editor-title">Create listing</h2>
+        <form id="listing-form">
+          <input id="listing-id" type="hidden"><input id="business-id" type="hidden">
+          <div class="grid">
+            <div class="field"><label for="title">Listing title</label><input id="title" maxlength="160" required></div>
+            <div class="field"><label for="slug">Page slug</label><input id="slug" maxlength="100" pattern="[a-z0-9]+(-[a-z0-9]+)*" required><small>Lowercase letters, numbers and hyphens.</small></div>
+            <div class="field"><label for="type">Type</label><select id="type"><option value="stay">Stay</option><option value="experience">Experience</option><option value="dining">Dining</option><option value="tour">Tour</option></select></div>
+            <div class="field"><label for="destination">Destination</label><select id="destination" required></select></div>
+            <div class="field"><label for="status">Publication status</label><select id="status"><option value="draft">Draft</option><option value="published">Published</option><option value="archived">Archived</option></select></div>
+            <div class="field"><label for="location">Location label</label><input id="location" maxlength="180"><small>Leave exact coordinates blank to map only to the destination centroid.</small></div>
+          </div>
+          <div class="field"><label for="summary">Short summary</label><textarea id="summary" maxlength="300"></textarea></div>
+          <div class="field"><label for="description">Description</label><textarea id="description" maxlength="4000" required></textarea></div>
+          <div class="field"><label for="host-story">Host story</label><textarea id="host-story" maxlength="3000"></textarea><small>Do not invent a host story. Leave blank until supplied by the real business.</small></div>
+          <div class="field"><label for="local-tip">Local tip</label><textarea id="local-tip" maxlength="500" placeholder="A short, checked note: best time, what to order, or what to skip."></textarea><small>Only include details verified by the business or a reliable editorial source. Leave blank if not known.</small></div>
+          <div class="grid">
+            <div class="field"><label for="latitude">Exact latitude (optional)</label><input id="latitude" inputmode="decimal" placeholder="Leave blank for destination-only map"></div>
+            <div class="field"><label for="longitude">Exact longitude (optional)</label><input id="longitude" inputmode="decimal" placeholder="Leave blank for destination-only map"></div>
+          </div>
+          <h3>Business details</h3>
+          <div class="grid">
+            <div class="field"><label for="business-name">Business name</label><input id="business-name" maxlength="120"></div>
+            <div class="field"><label for="business-category">Business category</label><select id="business-category"><option value="real_estate">Real estate</option><option value="tourism_company">Tourism company</option><option value="small_business">Small business</option></select></div>
+            <div class="field"><label for="business-specialty">Specialty</label><input id="business-specialty" maxlength="60"></div>
+            <div class="field"><label for="business-country">Country</label><input id="business-country" maxlength="100"></div>
+            <div class="field"><label for="business-website">Business website</label><input id="business-website" type="url" maxlength="500" placeholder="https://example.com"></div>
+          </div>
+          <div class="field"><label for="business-description">Business description</label><textarea id="business-description" maxlength="1800"></textarea></div>
+          <div class="grid">
+            <div class="field"><label for="tags">Tags</label><input id="tags" placeholder="coast, slow travel, nature"><small>Comma-separated.</small></div>
+            <div class="field"><label for="moods">Moods</label><input id="moods" placeholder="unhurried, restorative"><small>Comma-separated.</small></div>
+          </div>
+          <div class="field"><label for="media-json">Gallery media (JSON array)</label><textarea id="media-json" spellcheck="false" placeholder='[{"url":"/directory-placeholder.svg","altText":"Illustration only, not a real listing photo","isPlaceholder":true}]'></textarea><small>Uploads are not available. For real images, use only a source with verified rights and include attribution plus its license URL. Never use an unverified image.</small></div>
+          <label class="check"><input id="is-placeholder" type="checkbox"> Clearly fictional placeholder listing</label>
+          <label class="check"><input id="is-verified" type="checkbox"> Verified by Luxentia (real listing only)</label>
+          <div class="field"><label for="verification-note">Private verification note</label><textarea id="verification-note" maxlength="600"></textarea><small>Required when marking a listing verified; never shown publicly.</small></div>
+          <p class="notice">Verification is separate from application approval. Sample listings cannot be verified. Published pages must not suggest real reviews or ratings unless real records exist.</p>
+          <div class="actions"><button type="submit">Save listing</button><button id="cancel-editor" class="secondary" type="button">Cancel</button></div>
+        </form>
+      </section>
+    </div>
+  </main>
+  <script src="/_asset-versions/f2045b6f78ee461f4a9fb3fb49d890cd985a1b7c79cfbc128303de25c5c513df/admin-directory.js" defer></script>
+  <script src="/_asset-versions/da43351c2cbd4899120d052c7f822ee4766acb265b35cd2607423f55184bd95b/cookie-consent.js" defer></script>
+</body>
+</html>

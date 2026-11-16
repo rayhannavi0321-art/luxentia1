@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#18251f">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Manage your Luxentia saved places and private trip plans.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/_asset-versions/422b28abf9d5d74eb95051bf6564900931dac68b490448797cc924c1e8fc78dd/editorial.css">
+  <link rel="stylesheet" href="/_asset-versions/9e2c9ae6b751ccb3d2805064d4dbc8e6c4e117a2a63fe1a27728bfd369167956/traveler.css">
+  <style>
+    .account-delete-dialog .delete-copy { color:#5e655d; font-size:12px; line-height:1.8; }
+    .account-delete-dialog .delete-copy ul { padding-left:20px; }
+    .account-delete-dialog .delete-copy li { margin:5px 0; }
+    .account-actions .danger-button { border-color:#8d3b32; color:#8d3b32; background:transparent; }
+    .account-actions .danger-button:hover { color:#fff; background:#8d3b32; }
+    .delete-actions { display:flex; justify-content:flex-end; flex-wrap:wrap; gap:9px; margin-top:22px; }
+    .delete-actions .danger-button { border-color:#8d3b32; color:#fff; background:#8d3b32; }
+    .delete-actions .danger-button:hover { background:#713027; }
+  </style>
+  <title>My trips — Luxentia</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="Luxentia home"><strong>LUXENTIA</strong><span>A finer way to wander</span></a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/destinations">Destinations</a><a href="/stays">Stays</a><a href="/experiences">Experiences</a>
+        <a href="/directory">Directory</a><a href="/privacy">Privacy</a>
+      </nav>
+      <button class="button traveler-account" id="traveler-account" type="button">Sign in</button>
+    </div>
+  </header>
+  <section class="page-hero">
+    <div class="page-hero-inner">
+      <p class="eyebrow">Your private travel notebook</p>
+      <h1>Trips, thoughtfully gathered.</h1>
+      <p class="lead">Build a day-by-day itinerary, save places for later and share only the individual trips you choose. Browsing Luxentia stays open without an account.</p>
+    </div>
+  </section>
+  <main class="page-main traveler-main" id="main">
+    <div class="intro-note" id="account-gate" role="status" aria-live="polite">
+      <strong>Traveler accounts are not connected yet.</strong> Sign-in and cross-device sync stay safely off until an approved Supabase project and at least one provider are fully configured (Google OAuth or verified passwordless email delivery). Your browser-saved trips continue to work on the homepage.
+      <p><a class="button" href="/">Return to browsing</a></p>
+    </div>
+    <div id="account-data" hidden>
+      <div class="account-toolbar">
+        <p class="account-email">Signed in as <strong id="account-email"></strong></p>
+        <div class="account-actions">
+          <button class="button button-outline" id="export-account" type="button">Export my data</button>
+          <button class="button button-outline" id="account-sign-out" type="button">Sign out</button>
+          <button class="button danger-button" id="account-delete" type="button">Delete account</button>
+        </div>
+      </div>
+      <p class="form-status" id="account-status" role="status" aria-live="polite"></p>
+
+      <section class="content-section" aria-labelledby="trips-heading">
+        <div class="section-title"><div><p class="eyebrow">Your itinerary</p><h2 id="trips-heading">Saved trips</h2></div><p>Only you can see these trip details unless you create a public link for a particular trip.</p></div>
+        <form class="traveler-form trip-create" id="trip-create-form">
+          <label>Trip name<input name="name" maxlength="100" required placeholder="A long weekend in Kyoto"></label>
+          <label>Destination<input name="destination" maxlength="120" required placeholder="Kyoto"></label>
+          <label>Ideal date<input name="travelDate" type="date"></label>
+          <label>Travel style<input name="style" maxlength="60" placeholder="Culture & cuisine"></label>
+          <button class="button" type="submit">Create trip</button>
+        </form>
+        <div id="trip-list" class="traveler-list" aria-live="polite"><p class="trip-empty">Loading your trips…</p></div>
+      </section>
+
+      <section class="content-section" aria-labelledby="places-heading">
+        <div class="section-title"><div><p class="eyebrow">Keep for later</p><h2 id="places-heading">Saved places</h2></div><p>Add a place name and optional link. Coordinates are optional and entered by you; Luxentia does not guess locations.</p></div>
+        <form class="traveler-form saved-place-form" id="saved-place-form">
+          <label>Place name<input name="name" maxlength="160" required placeholder="A bookshop, garden or neighbourhood"></label>
+          <label>Link (optional)<input name="url" type="text" maxlength="500" placeholder="https://… or /page"></label>
+          <label>Latitude (optional)<input name="latitude" type="number" min="-90" max="90" step="any" placeholder="35.0116"></label>
+          <label>Longitude (optional)<input name="longitude" type="number" min="-180" max="180" step="any" placeholder="135.7681"></label>
+          <button class="button" type="submit">Save place</button>
+        </form>
+        <div id="saved-place-list" class="traveler-list" aria-live="polite"><p class="trip-empty">Your saved places will appear here.</p></div>
+      </section>
+
+      <section class="content-section" aria-labelledby="inquiries-heading">
+        <div class="section-title"><div><p class="eyebrow">Your conversations</p><h2 id="inquiries-heading">Inquiries</h2></div><p>Guest inquiries made with a verified matching email can be associated after sign-in. Existing inquiry records remain under Luxentia’s no-limit retention setting.</p></div>
+        <div id="inquiry-list" class="traveler-list"><p class="trip-empty">Loading your inquiries…</p></div>
+      </section>
+
+      <section class="content-section" aria-labelledby="reviews-heading">
+        <div class="section-title"><div><p class="eyebrow">Your words</p><h2 id="reviews-heading">Reviews written</h2></div></div>
+        <p class="feature-note">Only reviews linked to a verified booking can appear here.</p>
+        <div id="review-list" class="traveler-list" aria-live="polite"><p class="trip-empty">Reviews are not available for traveler accounts yet.</p></div>
+      </section>
+
+      <section class="content-section" aria-labelledby="email-preferences-heading">
+        <div class="section-title"><div><p class="eyebrow">Only when you choose</p><h2 id="email-preferences-heading">Email preferences</h2></div></div>
+        <p class="feature-note"><strong>The Luxentia Edit</strong> is a monthly digest draft, not an active newsletter. Luxentia is not collecting newsletter addresses or sending emails. If email is enabled later, newsletter subscriptions will require double opt-in and each digest will include an unsubscribe link; trip reminders will be separately opt-in and cancellable.</p>
+        <p class="feature-note">Inquiry status emails are also inactive. The local drafts cover “received,” “being handled” and “replied”; no message is sent from this account page.</p>
+      </section>
+
+      <section class="content-section" aria-labelledby="privacy-actions-heading">
+        <div class="section-title"><div><p class="eyebrow">Your data</p><h2 id="privacy-actions-heading">Export and account controls</h2></div></div>
+        <p class="feature-note">The export downloads data associated with your verified signed-in account. Account deletion permanently removes the identity-provider account, saved places, trips and itinerary places. Inquiry rows remain in Luxentia’s retained inquiry history, are unlinked from the account, and have the traveler name and email address fields cleared. The deletion control works only when the account provider and deletion path are configured.</p>
+        <p class="feature-note">Newsletter double opt-in, trip reminder emails and inquiry status emails are not active until a verified sending provider and templates are reviewed. No email is sent from this page.</p>
+      </section>
+    </div>
+  </main>
+  <dialog class="auth-dialog account-delete-dialog" id="account-delete-dialog" aria-labelledby="account-delete-title" aria-describedby="account-delete-description">
+    <div class="auth-shell">
+      <p class="eyebrow">Permanent account action</p>
+      <h2 id="account-delete-title">Delete your Luxentia account?</h2>
+      <div class="delete-copy" id="account-delete-description">
+        <p><strong>This deletion is permanent and cannot be undone.</strong> Your identity-provider account, including your sign-in identity, and Luxentia sign-in session will be removed.</p>
+        <p>Luxentia will delete these account records:</p>
+        <ul>
+          <li>Your saved places</li>
+          <li>Your named trips and their itinerary places</li>
+        </ul>
+        <p><strong>Your inquiry rows will remain.</strong> They will be unlinked from your account, and the traveler name and email address on those rows will be cleared. Other inquiry details remain in Luxentia’s retained inquiry history.</p>
+      </div>
+      <div class="delete-actions">
+        <button class="button button-outline" id="account-delete-cancel" type="button" autofocus>Cancel</button>
+        <button class="button danger-button" id="account-delete-confirm" type="button">Permanently delete account</button>
+      </div>
+    </div>
+  </dialog>
+  <footer class="site-footer"><div class="site-footer-inner"><span>Luxentia · A finer way to wander</span><div class="footer-links"><a href="/">Home</a><a href="/privacy">Privacy notice</a><a href="mailto:rayhanpatel9898@gmail.com">Privacy notice</a></div></div></footer>
+
+  <dialog class="auth-dialog" id="auth-dialog" aria-labelledby="auth-title">
+    <div class="auth-shell">
+      <button class="dialog-close" id="auth-close" type="button" aria-label="Close sign-in">×</button>
+      <p class="eyebrow">Your Luxentia account</p>
+      <h2 id="auth-title">A little closer to your next journey.</h2>
+      <p class="lead dialog-lead" id="auth-intro">Create an account or sign in with Google or a one-time email link. Browsing stays open to everyone.</p>
+      <div id="auth-options" class="auth-options">
+        <button class="button dark full-width" id="auth-google" type="button" disabled>Continue with Google</button>
+        <div class="auth-divider">or use email</div>
+        <form class="auth-email-form" id="auth-email-form">
+          <label for="auth-email">Email address</label>
+          <input id="auth-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com" disabled>
+          <button class="button full-width" id="auth-email-submit" type="submit" disabled>Send a sign-in link</button>
+        </form>
+        <p class="auth-hint">Passwordless email links only; Luxentia does not use traveler passwords. Each link is one-use. Provider setup and verified delivery are still pending.</p>
+      </div>
+      <div class="auth-signed" id="auth-signed-in" hidden>
+        <p>Signed in as <strong id="auth-user-email"></strong></p>
+        <a class="button button-outline" href="/my-trips">Manage trips</a>
+        <button class="button button-outline" id="auth-sign-out" type="button">Sign out</button>
+      </div>
+      <p class="form-status" id="auth-status" role="status" aria-live="polite">Traveler sign-in is not connected yet.</p>
+    </div>
+  </dialog>
+  <aside class="cookie-consent" id="cookie-consent" role="region" aria-label="Essential browser storage choice" hidden>
+    <p><strong>Privacy & storage.</strong> Luxentia uses essential browser storage for saved trips and, when available, sign-in. No optional analytics or advertising cookies are active. Read our <a href="/privacy">privacy notice</a> and <a href="/cookies">cookie policy</a>.</p>
+    <button id="cookie-consent-dismiss" type="button">Use essential only</button>
+  </aside>
+  <script src="/_asset-versions/4f3f50c06371dd40a2581dc7135ead779fcff1c62296c1d9066c9665dd8bfb6a/analytics.js" defer></script>
+  <script src="/_asset-versions/c254bc37519eba343473f7e779ac03078b19e756338e313b1bdb17c02cf3dc63/trip-map.js" defer></script>
+  <script src="/_asset-versions/c9201591316921a0d018b705f4ad0fe3cf22cb6909d844f5cbb0ed54730327d4/notebook-key.js" defer></script>
+  <script src="/_asset-versions/1d8eacec026d1e4e4900dba765d62e95b20e7d1dbf391ffe440c370e8ac7aedb/traveler-auth.bundle.js" defer></script>
+  <script src="/_asset-versions/ca7ac4d09840c781cd8e13b4ea3b45b324c9b26e73553a98b5c7a5449c4b392b/review-policy.js" defer></script>
+  <script src="/_asset-versions/df419b14f408506dfddb720a564c27fe667a1abda23e1d336378e40196aada11/my-trips.js" defer></script>
+  <script src="/_asset-versions/da43351c2cbd4899120d052c7f822ee4766acb265b35cd2607423f55184bd95b/cookie-consent.js" defer></script>
+</body>
+</html>

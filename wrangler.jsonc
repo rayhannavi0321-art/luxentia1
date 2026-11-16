@@ -1,0 +1,46 @@
+// Public candidate: account and D1 IDs are nonfunctional placeholders; restore private values locally before deployment.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "luxentia",
+  "main": "src/worker.js",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/*",
+      "/",
+      "/privacy",
+      "/partners",
+      "/review",
+      "/admin",
+      "/admin.html",
+      "/admin-directory",
+      "/admin-directory.html",
+      "/admin-directory.js",
+      "/destinations/*",
+      "/stays/*",
+      "/experiences/*",
+      "/journal",
+      "/journal/*",
+      "/sitemap.xml"
+    ]
+  },
+  "vars": {
+    "REVIEWER_EMAIL": "rayhanpatel9898@gmail.com",
+    "RETENTION_POLICY": "no limit",
+    "BUSINESS_BILLING_MODE": "disabled"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "luxentia",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "observability": {
+    "enabled": true
+  },
+  "account_id": "00000000000000000000000000000000"
+}

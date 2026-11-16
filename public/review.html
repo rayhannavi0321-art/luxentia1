@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#18251f">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <title>Private review — Luxentia</title>
+  <style>
+    :root { --forest:#18251f; --gold:#c6a878; --gold-dark:#a98b5e; --cream:#f6f3ec; --paper:#fcfaf6; --ink:#222a24; --muted:#777b72; --line:rgba(35,45,38,.15); --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Georgia,serif; --sans:"Avenir Next",Avenir,"Segoe UI",Arial,sans-serif; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:var(--paper); font-family:var(--sans); -webkit-font-smoothing:antialiased; }
+    .top { padding:22px max(22px,calc((100% - 1060px)/2)); display:flex; align-items:center; justify-content:space-between; color:white; background:var(--forest); }
+    .brand { display:inline-flex; flex-direction:column; gap:4px; color:white; text-decoration:none; }
+    .brand strong { font:400 22px var(--serif); letter-spacing:.22em; }
+    .brand span { color:rgba(255,255,255,.62); font-size:8px; letter-spacing:.24em; text-transform:uppercase; }
+    .top a:last-child { color:rgba(255,255,255,.84); font-size:9px; letter-spacing:.15em; text-transform:uppercase; }
+    main { width:min(1060px,calc(100% - 40px)); margin:0 auto; padding:55px 0 90px; }
+    .eyebrow { margin:0; color:var(--gold-dark); font-size:9px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; }
+    h1 { margin:12px 0 14px; color:var(--forest); font:400 clamp(38px,6vw,60px)/1.05 var(--serif); letter-spacing:-.035em; }
+    .lead { max-width:720px; color:var(--muted); font-size:12px; line-height:1.9; }
+    .warning { margin:24px 0 28px; padding:17px 19px; border-left:3px solid var(--gold); color:#4f554d; background:var(--cream); font-size:11px; line-height:1.8; }
+    .panel { padding:clamp(20px,4vw,32px); border:1px solid var(--line); background:#fff; box-shadow:0 12px 42px rgba(38,48,40,.06); }
+    .login { display:grid; grid-template-columns:1fr auto; align-items:end; gap:12px; max-width:700px; }
+    .field { display:flex; flex-direction:column; gap:7px; }
+    label { color:var(--muted); font-size:8px; font-weight:700; letter-spacing:.15em; text-transform:uppercase; }
+    input, select, textarea { width:100%; min-height:44px; padding:10px 12px; border:1px solid #e1ded6; border-radius:0; color:var(--ink); background:#fff; outline-color:var(--gold-dark); font:12px var(--sans); }
+    textarea { min-height:70px; resize:vertical; }
+    button { min-height:44px; padding:0 18px; border:0; color:#fff; background:var(--forest); font-size:9px; font-weight:700; letter-spacing:.13em; text-transform:uppercase; cursor:pointer; }
+    button:hover { background:#2b4035; }
+    button:disabled { opacity:.55; cursor:wait; }
+    .quiet-button { border:1px solid var(--line); color:var(--forest); background:transparent; }
+    .quiet-button:hover { color:#fff; background:var(--forest); }
+    .status { min-height:22px; margin:13px 0 0; color:var(--muted); font-size:11px; line-height:1.7; }
+    .status.error { color:#923f32; }
+    .status.success { color:var(--forest); }
+    .queue-tools { display:flex; justify-content:space-between; align-items:end; gap:16px; margin:37px 0 18px; }
+    .review-group { margin-top:42px; }
+    .review-group h2 { margin:0 0 14px; color:var(--forest); font:400 30px var(--serif); }
+    .review-group > p { color:var(--muted); font-size:11px; line-height:1.8; }
+    .queue-tools h2 { margin:0; color:var(--forest); font:400 30px var(--serif); }
+    .queue-filter { min-width:190px; }
+    .queue { display:grid; gap:16px; }
+    .submission { padding:22px; border:1px solid var(--line); background:#fff; }
+    .submission-head { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; }
+    .submission h3 { margin:0; color:var(--forest); font:400 25px var(--serif); }
+    .badge { padding:7px 9px; color:#60491f; background:#f2ead9; font-size:8px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; }
+    .submission-meta { margin:7px 0 16px; color:var(--muted); font-size:9px; letter-spacing:.09em; text-transform:uppercase; }
+    .submission p { color:#5f655c; font-size:11px; line-height:1.8; }
+    .submission a { color:var(--gold-dark); text-decoration:underline; text-underline-offset:2px; }
+    .submission dl { display:grid; grid-template-columns:140px 1fr; gap:8px 14px; margin:14px 0; font-size:10px; }
+    .submission dt { color:var(--muted); font-weight:700; letter-spacing:.05em; text-transform:uppercase; }
+    .submission dd { margin:0; color:#3d453d; overflow-wrap:anywhere; }
+    .verified-review .rating-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:8px; margin:14px 0; }
+    .verified-review .rating { padding:10px 12px; background:var(--cream); color:#4f554d; font-size:10px; }
+    .verified-review .rating strong { display:block; margin-top:4px; color:var(--forest); font:400 21px var(--serif); }
+    .review-photos { display:flex; flex-wrap:wrap; gap:10px; margin:14px 0; }
+    .review-photos a { display:block; width:min(180px,42vw); }
+    .review-photos img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; border:1px solid var(--line); }
+    .approval-check { display:flex; align-items:flex-start; gap:9px; margin:0 0 12px; color:#67421e; font-size:10px; line-height:1.7; text-transform:none; letter-spacing:0; }
+    .approval-check input { flex:0 0 18px; width:18px; min-height:18px; margin:1px 0 0; }
+    .review-proof-warning { padding:12px 14px; border-left:3px solid #b47737; background:#fcf5ea; color:#67421e!important; }
+    .verified-review .review-actions { display:block; }
+    .verified-review .record-controls { justify-content:flex-start; }
+    .claim-warning { padding:12px 14px; border-left:3px solid #b47737; background:#fcf5ea; color:#67421e!important; }
+    .listing-preview { margin-top:15px; padding:16px; background:var(--cream); }
+    .listing-preview h4 { margin:0; color:var(--forest); font:400 20px var(--serif); }
+    .host-access { margin-top:18px; padding:16px; border:1px solid var(--line); background:var(--cream); }
+    .host-access h4 { margin:0; color:var(--forest); font:400 20px var(--serif); }
+    .host-access p { margin:7px 0 12px; }
+    .host-invite-result { display:grid; gap:8px; margin-top:10px; }
+    .host-invite-result label { color:var(--muted); font-size:9px; line-height:1.7; }
+    .host-invite-result input { font-size:10px; }
+    .review-actions { display:grid; grid-template-columns:1fr auto auto; align-items:end; gap:9px; margin-top:17px; padding-top:16px; border-top:1px solid var(--line); }
+    .inquiry-workflow { grid-template-columns:1fr 1fr; align-items:end; }
+    .inquiry-workflow .field:nth-child(3) { grid-column:1/-1; }
+    .inquiry-workflow textarea,.reply-form textarea { min-height:100px; }
+    .reply-form { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:16px; padding-top:16px; border-top:1px solid var(--line); }
+    .reply-form h4,.reply-form .field:nth-of-type(3) { grid-column:1/-1; }
+    .reply-form h4 { margin:0; color:var(--forest); font:400 22px var(--serif); }
+    .journal-confirm { display:flex;align-items:flex-start;gap:9px;grid-column:1/-1;color:var(--muted);font-size:10px;line-height:1.7 }
+    .journal-confirm input { flex:0 0 auto;margin-top:2px;accent-color:var(--forest) }
+    .reply-form button,.reply-form .status { grid-column:1/-1; }
+    .analytics-summary { display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:10px; margin:14px 0; }
+    .analytics-total { padding:14px; background:var(--cream); color:var(--muted); font-size:10px; }
+    .analytics-total strong { display:block; margin-top:5px; color:var(--forest); font:400 25px var(--serif); }
+    .record-controls { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px; margin-top:14px; padding-top:12px; border-top:1px solid var(--line); }
+    .record-controls button { min-height:38px; }
+    .reject { background:#805045; }
+    .reject:hover { background:#6e4037; }
+    .empty { padding:20px; color:var(--muted); background:var(--cream); font-size:11px; line-height:1.8; }
+    .panel[hidden], [hidden] { display:none!important; }
+    footer { padding:22px; color:rgba(255,255,255,.64); background:#121d18; text-align:center; font-size:8px; letter-spacing:.12em; text-transform:uppercase; }
+    @media(max-width:700px) { .login { grid-template-columns:1fr; } .queue-tools { align-items:stretch; flex-direction:column; } .review-actions,.inquiry-workflow,.reply-form { grid-template-columns:1fr; } .review-actions .field,.reply-form h4,.reply-form .field,.reply-form button,.reply-form .status { grid-column:1; } .submission dl { grid-template-columns:1fr; gap:4px; } .submission dd { margin-bottom:8px; } .top { padding:18px 20px; } }
+  </style>
+</head>
+<body>
+  <header class="top"><a class="brand" href="/" aria-label="Luxentia home"><strong>LUXENTIA</strong><span>Private review · internal</span></a><a href="/">Back to site ↗</a></header>
+  <main>
+    <p class="eyebrow">Protected review workspace</p>
+    <h1>Private review queue.</h1>
+    <p class="lead">Review traveler inquiries and new real-estate, tourism-company or small-business applications here. This workspace is not linked from public navigation; every queue request requires the separate review key.</p>
+    <div class="warning"><strong>Review does not mean booking.</strong> Luxentia promises replies within 24 hours. Inquiries stay private; mark them new, in progress, replied after a confirmed email send, or closed. Email sending remains disabled in this local build unless an operator deliberately enables the approved Resend adapter. Business profiles publish only after approval. Payment checkout remains disabled. Verify authority independently before approving claims or profile changes; issue host access only after confirming the recipient against business contact records. Legacy data export/delete actions are separate.</div>
+    <section class="panel" aria-labelledby="login-title">
+      <h2 id="login-title" style="margin:0 0 16px;color:var(--forest);font:400 24px var(--serif);">Open the review queue</h2>
+      <form class="login" id="review-login">
+        <div class="field"><label for="review-key">Separate review key</label><input id="review-key" type="password" autocomplete="off" spellcheck="false" required></div>
+        <button id="login-button" type="submit">Unlock queue</button>
+      </form>
+      <p class="status" id="login-status" role="status" aria-live="polite"></p>
+    </section>
+    <section id="review-panel" hidden>
+      <p class="status" id="reviewer-identity" role="status"></p>
+      <div class="queue-tools"><div><p class="eyebrow">Moderation queue</p><h2>Business applications</h2></div><div class="queue-filter field"><label for="status-filter">Business status</label><select id="status-filter"><option value="pending_review">Needs review</option><option value="approved">Approved</option><option value="rejected">Rejected</option><option value="all">All</option></select></div></div>
+      <div class="queue" id="submission-queue" aria-live="polite"></div>
+      <section class="review-group" aria-labelledby="verified-review-heading">
+        <div class="queue-tools"><div><p class="eyebrow">Verified-stay moderation</p><h2 id="verified-review-heading">Traveler reviews</h2></div><div class="queue-filter field"><label for="verified-review-status">Review status</label><select id="verified-review-status"><option value="pending">Pending</option><option value="approved">Approved</option><option value="rejected">Rejected</option></select></div></div>
+        <p>Review the stay proof metadata and host/admin confirmation before approval. An invitation alone is not proof of a stay. Never expose or share raw proof references or tokens.</p>
+        <div class="queue" id="verified-review-queue" aria-live="polite"></div><p class="status" id="verified-review-status-message" role="status" aria-live="polite"></p>
+      </section>
+      <section class="review-group" aria-labelledby="inquiry-heading"><h2 id="inquiry-heading">Traveler & listing inquiries</h2><p>Private contact requests only. Listing-specific messages are also visible to the named approved business account after traveler consent. A receipt is sent only when the configured email adapter confirms it; status and note changes never send a reply. Use the reply templates, edit the message, and send only when outbound email is intentionally enabled.</p><div class="queue" id="inquiry-queue" aria-live="polite"></div></section>
+      <section class="review-group" aria-labelledby="profile-change-heading"><div class="queue-tools"><div><p class="eyebrow">Host edits · private until approval</p><h2 id="profile-change-heading">Profile changes</h2></div></div><p>Compare the host’s proposed profile text and attributed photos before approving. Approval updates only the linked approved business/listing; rejection leaves the public profile unchanged.</p><div class="queue" id="profile-change-queue" aria-live="polite"></div></section>
+      <section class="review-group" aria-labelledby="analytics-heading"><div class="queue-tools"><div><p class="eyebrow">First-party aggregate events</p><h2 id="analytics-heading">Privacy-friendly analytics</h2></div><button class="quiet-button" id="refresh-analytics" type="button">Refresh 90-day totals</button></div><p>Counts include only visits that chose “Allow optional analytics.” “Use essential only” suppresses event sends and counts. Stored totals are daily aggregates for search, save, inquiry and signup; no raw event stream, search terms, visitor IDs, emails or complete URLs are stored. No third-party analytics provider is activated here.</p><div id="analytics-summary" class="analytics-summary" aria-live="polite"><p class="empty">Unlock the queue to load totals.</p></div><p class="status" id="analytics-status" role="status" aria-live="polite"></p></section>
+      <section class="review-group" aria-labelledby="journal-editor-heading"><div class="queue-tools"><div><p class="eyebrow">Editorial · reviewer-only</p><h2 id="journal-editor-heading">Journal articles</h2></div><button class="quiet-button" id="refresh-journal" type="button">Refresh articles</button></div><p>Write verified editorial copy only. Do not invent ratings, reviews, claims, or statistics. Drafts and explicit sample placeholders stay private; publishing requires the separate confirmation below. Articles are plain text with clean URLs and their own SEO title and description.</p>
+        <form id="journal-form" class="reply-form">
+          <h4 id="journal-form-heading">New Journal draft</h4>
+          <div class="field"><label for="journal-title">Title</label><input id="journal-title" name="title" maxlength="160" minlength="5" required></div>
+          <div class="field"><label for="journal-slug">Clean URL slug · optional</label><input id="journal-slug" name="slug" maxlength="100" placeholder="Leave blank to derive from title"></div>
+          <div class="field"><label for="journal-type">Article format</label><select id="journal-type" name="type" required><option value="guide">Destination guide</option><option value="48-hours">48 hours in…</option><option value="local-insider">Local insider notes</option></select></div>
+          <div class="field"><label for="journal-destination">Destination · optional</label><input id="journal-destination" name="destinationName" maxlength="120"></div>
+          <div class="field"><label for="journal-excerpt">Short excerpt</label><textarea id="journal-excerpt" name="excerpt" maxlength="500" minlength="40" required></textarea></div>
+          <div class="field"><label for="journal-body">Article body · plain text</label><textarea id="journal-body" name="bodyText" maxlength="10000" minlength="100" required></textarea></div>
+          <div class="field"><label for="journal-seo-title">SEO title</label><input id="journal-seo-title" name="seoTitle" maxlength="160"></div>
+          <div class="field"><label for="journal-seo-description">SEO description</label><textarea id="journal-seo-description" name="seoDescription" maxlength="280" minlength="40"></textarea></div>
+          <div class="field"><label for="journal-status">Publication status</label><select id="journal-status" name="status"><option value="draft">Draft · private</option><option value="published">Published · public</option><option value="archived">Archived · private</option></select></div>
+          <div class="field"><label><input id="journal-placeholder" name="isPlaceholder" type="checkbox"> Draft is a sample/placeholder; keep it private</label></div>
+          <label class="journal-confirm"><input id="journal-publish-confirm" type="checkbox"><span>I confirm this is checked, non-placeholder editorial copy and is ready for public publication.</span></label>
+          <div class="review-actions"><button type="submit" id="journal-save">Save Journal article</button><button type="button" class="quiet-button" id="journal-clear">New draft</button></div>
+          <p class="status" id="journal-form-status" role="status" aria-live="polite"></p>
+        </form>
+        <div class="queue" id="journal-article-queue" aria-live="polite"><p class="empty">Unlock the queue to manage Journal articles.</p></div>
+      </section>
+      <section class="review-group" aria-labelledby="legacy-business-heading"><h2 id="legacy-business-heading">Existing business applications · legacy</h2><p>These rows stay in the original table and are not copied or moderated here. Export is available; use the explicit delete action only for a verified privacy request.</p><div class="queue" id="legacy-application-queue" aria-live="polite"></div></section>
+      <section class="review-group" aria-labelledby="legacy-trip-heading"><h2 id="legacy-trip-heading">Existing traveler requests · legacy</h2><p>These rows keep their original status during review. Export is available; use the explicit delete action only for a verified privacy request.</p><div class="queue" id="legacy-trip-queue" aria-live="polite"></div></section>
+      <p class="status" id="queue-status" role="status" aria-live="polite"></p>
+      <button class="quiet-button" id="lock-queue" type="button">Lock and clear key</button>
+    </section>
+  </main>
+  <footer>Luxentia · Internal moderation · No public booking or availability system</footer>
+  <script src="/_asset-versions/135d0d5bd80b40d09ad5f407109e9fd486f1ca18fd02ce483b725223dc369939/review.js" defer></script>
+  <script src="/_asset-versions/da43351c2cbd4899120d052c7f822ee4766acb265b35cd2607423f55184bd95b/cookie-consent.js" defer></script>
+</body>
+</html>

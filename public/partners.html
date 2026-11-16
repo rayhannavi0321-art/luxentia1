@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#18251f">
+  <meta name="description" content="Introduce a real-estate business, tourism company or local small business to Luxentia. Request a new profile or a verified claim; every submission is reviewed before publication.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <title>For Hosts — Join the Luxentia partner edit</title>
+  <style>
+    :root { --forest:#18251f; --forest-2:#26382f; --gold:#c6a878; --gold-dark:#7d623e; --cream:#f6f3ec; --paper:#fcfaf6; --ink:#222a24; --muted:#62685f; --line:rgba(35,45,38,.15); --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Georgia,serif; --sans:"Avenir Next",Avenir,"Segoe UI",Arial,sans-serif; --content:1160px; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); background:var(--paper); font-family:var(--sans); -webkit-font-smoothing:antialiased; }
+    a { color:inherit; text-decoration:none; }
+    img { display:block; max-width:100%; }
+    .wrap { width:min(var(--content),calc(100% - 56px)); margin:0 auto; }
+    .top { position:relative; z-index:2; display:flex; align-items:center; justify-content:space-between; min-height:84px; border-bottom:1px solid rgba(255,255,255,.22); }
+    .brand { display:inline-flex; flex-direction:column; align-items:flex-start; gap:4px; color:#fff; }
+    .brand strong { font:400 23px var(--serif); letter-spacing:.22em; }
+    .brand span { color:rgba(255,255,255,.68); font-size:8px; letter-spacing:.24em; text-transform:uppercase; }
+    .back { color:rgba(255,255,255,.86); font-size:9px; font-weight:700; letter-spacing:.15em; text-transform:uppercase; border-bottom:1px solid var(--gold); padding-bottom:7px; }
+    .hero { position:relative; overflow:hidden; color:#fff; background:var(--forest); }
+    .hero::before { position:absolute; inset:0; content:""; background:linear-gradient(90deg,rgba(13,25,20,.93) 0%,rgba(16,27,22,.77) 56%,rgba(16,25,21,.48) 100%); z-index:1; }
+    .hero-photo { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 56%; opacity:.54; }
+    .hero-inner { position:relative; z-index:2; min-height:520px; display:flex; flex-direction:column; justify-content:center; padding:72px 0 82px; }
+    .eyebrow { margin:0; color:var(--gold-dark); font-size:9px; font-weight:700; letter-spacing:.24em; text-transform:uppercase; }
+    .hero .eyebrow { color:#e5c994; }
+    h1 { max-width:780px; margin:22px 0 21px; color:#fff; font:400 clamp(54px,7.4vw,92px)/.98 var(--serif); letter-spacing:-.045em; }
+    h1 em { color:#dfc698; font-weight:400; }
+    .hero-copy { max-width:590px; margin:0; color:rgba(255,255,255,.83); font-size:14px; line-height:1.9; }
+    .hero-actions { display:flex; align-items:center; gap:20px; flex-wrap:wrap; margin-top:31px; }
+    .button { display:inline-flex; align-items:center; justify-content:center; gap:12px; min-height:50px; padding:0 22px; border:1px solid transparent; color:#18211b; background:var(--gold); font-size:9px; font-weight:700; letter-spacing:.15em; text-transform:uppercase; cursor:pointer; }
+    .button:hover { background:#d7bd91; }
+    .hero-note { color:rgba(255,255,255,.69); font-size:9px; letter-spacing:.1em; }
+    .why { padding:78px 0 84px; }
+    .section-head { max-width:690px; margin-bottom:34px; }
+    .section-head h2, .apply-copy h2 { margin:12px 0 0; color:var(--forest); font:400 clamp(37px,4.6vw,58px)/1.05 var(--serif); letter-spacing:-.035em; }
+    .section-head p:not(.eyebrow) { margin:15px 0 0; color:var(--muted); font-size:12px; line-height:1.85; }
+    .why-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; border:1px solid var(--line); background:var(--line); }
+    .why-card { min-height:220px; padding:28px 26px; background:var(--paper); }
+    .why-card .number { color:var(--gold-dark); font:400 15px var(--serif); }
+    .why-card h3 { margin:28px 0 10px; color:var(--forest); font:400 23px var(--serif); }
+    .why-card p { margin:0; color:var(--muted); font-size:11px; line-height:1.8; }
+    .plans { padding:74px 0 82px; }
+    .plan-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+    .plan-card { padding:24px; border:1px solid var(--line); background:#fff; }
+    .plan-card h3 { margin:12px 0 7px; color:var(--forest); font:400 27px var(--serif); }
+    .plan-price { margin:0 0 16px; color:var(--gold-dark); font-size:9px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+    .plan-card p,.plan-card li,.plan-note { color:var(--muted); font-size:10px; line-height:1.8; }
+    .plan-card ul { padding-left:18px; }
+    .plan-note { margin:20px 0 0; padding:14px 16px; border-left:3px solid var(--gold); background:var(--cream); }
+    .how { padding:75px 0 80px; background:#ede9df; }
+    .how-grid { display:grid; grid-template-columns:.8fr 1.2fr; gap:70px; align-items:start; }
+    .how h2 { max-width:420px; margin:12px 0 15px; color:var(--forest); font:400 clamp(37px,4.4vw,54px)/1.04 var(--serif); letter-spacing:-.035em; }
+    .how-intro { color:#686d64; font-size:12px; line-height:1.9; }
+    .steps { border-top:1px solid rgba(35,45,38,.18); }
+    .step { display:grid; grid-template-columns:48px 1fr; gap:10px; padding:20px 0; border-bottom:1px solid rgba(35,45,38,.18); }
+    .step .n { color:var(--gold-dark); font:400 17px var(--serif); }
+    .step h3 { margin:0 0 5px; color:var(--forest); font:400 21px var(--serif); }
+    .step p { margin:0; color:var(--muted); font-size:10px; line-height:1.8; }
+    .apply { padding:86px 0 96px; }
+    .apply-grid { display:grid; grid-template-columns:.78fr 1.22fr; align-items:start; gap:65px; }
+    .apply-copy { position:sticky; top:28px; }
+    .apply-copy p { color:var(--muted); font-size:12px; line-height:1.9; }
+    .truth-box { margin-top:26px; padding:19px 20px; border-left:3px solid var(--gold); color:#55594f; background:var(--cream); font-size:10px; line-height:1.8; }
+    .truth-box strong { display:block; margin-bottom:5px; color:var(--forest); letter-spacing:.09em; text-transform:uppercase; }
+    .partner-form { display:grid; grid-template-columns:1fr 1fr; gap:14px; padding:clamp(22px,4vw,34px); background:#fff; box-shadow:0 14px 48px rgba(38,48,40,.08); }
+    .form-title { grid-column:1/-1; margin:0 0 4px; color:var(--forest); font:400 27px var(--serif); }
+    .form-intro { grid-column:1/-1; margin:0 0 7px; color:var(--muted); font-size:10px; line-height:1.75; }
+    .field { display:flex; flex-direction:column; gap:7px; min-width:0; }
+    .field.full { grid-column:1/-1; }
+    .field label, legend { color:#6f746b; font-size:8px; font-weight:700; letter-spacing:.15em; text-transform:uppercase; }
+    .field input, .field select, .field textarea { width:100%; min-height:44px; padding:10px 12px; border:1px solid #e1ded6; border-radius:0; color:var(--ink); background:#fff; outline-color:var(--gold-dark); font:12px var(--sans); }
+    .field textarea { min-height:105px; resize:vertical; line-height:1.65; }
+    .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline:2px solid var(--gold-dark); outline-offset:2px; }
+    .field small { color:var(--muted); font-size:9px; line-height:1.6; }
+    .claim-field[hidden] { display:none; }
+    .listing-divider { grid-column:1/-1; margin:9px 0 0; padding-top:19px; border-top:1px solid var(--line); color:var(--forest); font:400 21px var(--serif); }
+    .consent { grid-column:1/-1; display:flex; align-items:flex-start; gap:10px; color:#686d64; font-size:10px; line-height:1.75; }
+    .consent input { flex:0 0 16px; width:16px; height:16px; margin:2px 0 0; accent-color:var(--forest); }
+    .consent a { color:var(--gold-dark); text-decoration:underline; text-underline-offset:2px; }
+    .honeypot { position:absolute; left:-10000px; width:1px; height:1px; overflow:hidden; }
+    .partner-form .button { grid-column:1/-1; justify-self:start; margin-top:4px; }
+    .form-status { grid-column:1/-1; min-height:24px; margin:0; color:var(--forest); font-size:11px; line-height:1.7; }
+    .form-status.error { color:#923f32; }
+    .form-status.success { padding:14px; border-left:3px solid var(--gold-dark); background:var(--cream); }
+    .site-footer { padding:30px 0; color:rgba(255,255,255,.7); background:#121d18; font-size:9px; letter-spacing:.1em; text-transform:uppercase; }
+    .footer-inner { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+    .site-footer a { color:rgba(255,255,255,.85); text-decoration:underline; text-underline-offset:3px; }
+    @media(max-width:800px) { .why-grid,.plan-grid { grid-template-columns:1fr; } .why-card { min-height:0; } .why-card h3 { margin-top:18px; } .how-grid,.apply-grid { grid-template-columns:1fr; gap:34px; } .apply-copy { position:static; } }
+    @media(max-width:600px) { .wrap { width:calc(100% - 36px); } .top { min-height:72px; } .brand strong { font-size:20px; } .hero-inner { min-height:570px; padding:62px 0 70px; } .hero-photo { object-position:60% center; } h1 { font-size:clamp(50px,14vw,72px); } .hero-copy { font-size:12px; } .hero-actions { align-items:flex-start; flex-direction:column; gap:15px; } .why,.apply { padding:66px 0; } .how { padding:64px 0; } .section-head h2,.apply-copy h2,.how h2 { font-size:42px; } .partner-form { grid-template-columns:1fr; padding:21px; gap:13px; } .form-title,.form-intro,.field.full,.listing-divider,.consent,.partner-form .button,.form-status { grid-column:1; } .footer-inner { flex-direction:column; } }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; transition-duration:.01ms!important; } }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <img class="hero-photo" src="/hero-maldives.webp" alt="A quiet overwater retreat at dusk">
+    <div class="wrap">
+      <header class="top"><a class="brand" href="/" aria-label="Luxentia home"><strong>LUXENTIA</strong><span>A finer way to wander</span></a><a class="back" href="/host-login">Host sign in ↗</a></header>
+      <div class="hero-inner">
+        <p class="eyebrow">For property, tourism & local businesses</p>
+        <h1>Let your place<br>find its <em>people.</em></h1>
+        <p class="hero-copy">A thoughtful profile begins with a story. Businesses in India and around the world can introduce a real-estate business, tourism company or local small business to the Luxentia directory—or request to claim a profile that already represents their business.</p>
+        <div class="hero-actions"><a class="button" href="#apply">Introduce your business <span aria-hidden="true">→</span></a><span class="hero-note">Every submission is reviewed before publication</span></div>
+      </div>
+    </div>
+  </section>
+  <main>
+    <section class="why wrap" aria-labelledby="why-title">
+      <div class="section-head"><p class="eyebrow">A considered home for remarkable places</p><h2 id="why-title">Why join the Luxentia edit?</h2><p>We’re building a discovery directory where businesses can present what makes their place distinctive—with a human review before anything goes live.</p></div>
+      <div class="why-grid">
+        <article class="why-card"><span class="number">01 / PRESENT</span><h3>Tell the story behind the place</h3><p>Share a clear business profile and a first listing, with the details that help a traveller understand what you offer.</p></article>
+        <article class="why-card"><span class="number">02 / CURATE</span><h3>Reviewed, not auto-published</h3><p>Every new profile, claim request and listing stays private until a Luxentia reviewer decides it is ready for the directory.</p></article>
+        <article class="why-card"><span class="number">03 / CONNECT</span><h3>Keep the relationship direct</h3><p>An approved profile can link to your own website. Travellers check terms and arrange details directly with your business.</p></article>
+      </div>
+    </section>
+    <section class="plans wrap" aria-labelledby="plans-title">
+      <div class="section-head"><p class="eyebrow">Business plans · draft</p><h2 id="plans-title">More profile tools. Never a louder ranking.</h2><p>Plan names and included features are being implemented locally. Pricing is not set, and real subscriptions are disabled.</p></div>
+      <div class="plan-grid">
+        <article class="plan-card"><p class="eyebrow">Free Profile</p><h3>A considered start.</h3><p class="plan-price">Free · no charge</p><ul><li>Approved business profile and listing</li><li>Up to three host-proposed photos, reviewed before publication</li><li>Secure access to inquiries for your approved listing</li></ul></article>
+        <article class="plan-card"><p class="eyebrow">Paid feature · price not set</p><h3>Featured Profile</h3><p class="plan-price">Draft plan · not for sale</p><ul><li>Up to six proposed photos, still moderated</li><li>Optional editorial story section and external video link</li><li>Aggregate listing views only when a traveller allows optional analytics</li></ul></article>
+        <article class="plan-card"><p class="eyebrow">Paid feature · price not set</p><h3>Concierge Partner</h3><p class="plan-price">Draft plan · not for sale</p><ul><li>Featured Profile features</li><li>Inquiry-lead concept; separate lead routing is not active yet</li><li>The existing secure host inbox remains available on every plan</li><li>No plan-based lead priority, lead volume, bookings, or conversion outcomes are promised</li></ul></article>
+      </div>
+      <p class="plan-note"><strong>Trust rule:</strong> payment never improves ranking, search order, verification, review eligibility, or review visibility. Paid features are labelled. There is no live Stripe integration, checkout, or charge. A local plan preview is only a development mock.</p>
+    </section>
+    <section class="how" aria-labelledby="how-title">
+      <div class="wrap how-grid">
+        <div><p class="eyebrow">Clear from the first step</p><h2 id="how-title">An introduction, then a human decision.</h2><p class="how-intro">This is an early marketplace foundation, not a booking engine. We don’t sync rates or availability, process reservations or traveller payments, or promise inquiry volume. Approved hosts may receive private portal access to their own profile and inquiries after separate contact verification.</p></div>
+        <div class="steps">
+          <article class="step"><span class="n">01</span><div><h3>Apply or request a claim</h3><p>Tell us who you are, where the business is, and whether you’re proposing a new profile or claiming an existing Luxentia profile.</p></div></article>
+          <article class="step"><span class="n">02</span><div><h3>Include a first listing</h3><p>Share one property, tourism offering or small-business feature with details suited to its category.</p></div></article>
+          <article class="step"><span class="n">03</span><div><h3>Wait for review</h3><p>A reviewer checks the information and verifies claim authority before approval. Sending a form is not a guarantee of publication.</p></div></article>
+          <article class="step"><span class="n">04</span><div><h3>Manage your approved profile</h3><p>After approval, a reviewer may issue a private host invitation once the business contact is verified. Hosts can then sign in to update their own profile and listing and handle listing-specific inquiries.</p></div></article>
+        </div>
+      </div>
+    </section>
+    <section class="apply" id="apply" aria-labelledby="apply-title">
+      <div class="wrap apply-grid">
+        <div class="apply-copy"><p class="eyebrow">Start a conversation</p><h2 id="apply-title">Introduce your business.</h2><p>Use one request for a new profile or an ownership claim. You can include your first listing in the same form; listing details are optional for a profile-only request.</p><div class="truth-box"><strong>International hosts welcome</strong><span id="listing-fee-note">Applications are free. Listing pricing has not been set and international checkout is not active, so Luxentia will not charge you through this form. Any future INR listing price and supported currency conversion will be shown clearly before payment is enabled.</span></div><div class="truth-box"><strong>Before you submit</strong>This request does not create an account, contract, booking or public listing. No payment is collected now. A claim request does not grant profile access; our team must verify authority first. Host access is separately invited only after the business contact is verified.</div></div>
+        <form class="partner-form" id="partner-form">
+          <h3 class="form-title">Business details</h3>
+          <p class="form-intro">Required fields are marked by the form. Your contact details are private to authorized reviewers.</p>
+          <div class="field full"><label for="request-type">What would you like to do?</label><select id="request-type" name="requestType" required><option value="new_business">Request a new business profile</option><option value="claim_profile">Request to claim an existing profile</option></select></div>
+          <div class="field"><label for="business-name">Business name</label><input id="business-name" name="businessName" maxlength="120" autocomplete="organization" required></div>
+          <div class="field"><label for="business-category">Business type</label><select id="business-category" name="businessCategory" required><option value="">Choose one</option><option value="real_estate">Real estate / property</option><option value="tourism_company">Tourism company</option><option value="small_business">Small business</option></select></div>
+          <div class="field"><label id="business-specialty-label" for="business-specialty">Business specialty</label><select id="business-specialty" name="businessSpecialty" required><option value="">Choose a business type first</option></select><small id="business-specialty-help">Choose the closest fit for your business.</small></div>
+          <div class="field"><label for="business-country">Business country</label><input id="business-country" name="businessCountry" minlength="2" maxlength="100" autocomplete="country-name" placeholder="Country where your business is based" required><small>Kept private for human review; not shown on the public profile.</small></div>
+          <div class="field"><label for="destination">Main destination</label><input id="destination" name="destination" maxlength="120" placeholder="City, region or island" required></div>
+          <div class="field"><label for="business-website">Business website <span aria-hidden="true">(optional)</span></label><input id="business-website" name="businessWebsite" type="url" maxlength="300" placeholder="https://example.com"></div>
+          <div class="field claim-field full" id="claim-field" hidden><label for="claim-profile-url">Existing Luxentia profile URL</label><input id="claim-profile-url" name="claimProfileUrl" type="url" maxlength="300" placeholder="Use the link from a published Luxentia profile"><small>Use “Request to claim this profile” from its directory card, or paste that profile’s Luxentia link. The reviewer verifies authority; approval updates the existing profile in place but access is separately invited.</small></div>
+          <div class="field"><label for="contact-name">Your name</label><input id="contact-name" name="contactName" maxlength="100" autocomplete="name" required></div>
+          <div class="field"><label for="contact-role">Your role <span aria-hidden="true">(optional)</span></label><input id="contact-role" name="contactRole" maxlength="60" placeholder="Owner, manager, representative"></div>
+          <div class="field"><label for="contact-email">Work email</label><input id="contact-email" name="contactEmail" type="email" maxlength="254" autocomplete="email" required></div>
+          <div class="field"><label for="contact-phone">Phone <span aria-hidden="true">(optional)</span></label><input id="contact-phone" name="contactPhone" type="tel" maxlength="32" autocomplete="tel"></div>
+          <div class="field full"><label for="business-description">Tell us about the business</label><textarea id="business-description" name="businessDescription" minlength="30" maxlength="1400" placeholder="What do you offer, and what makes the experience distinctly yours?" required></textarea></div>
+          <h3 class="listing-divider">Your first listing <span style="font:10px var(--sans);color:var(--muted);letter-spacing:.08em;">(optional)</span></h3>
+          <p class="form-intro">You may propose one listing now. The follow-up fields change for property, tourism and local-business listings. Do not add prices, live availability, guest data or payment details.</p>
+          <div class="field"><label for="listing-title">Listing title</label><input id="listing-title" name="listingTitle" maxlength="120" placeholder="e.g. A quiet hillside retreat"></div>
+          <div class="field"><label id="listing-subcategory-label" for="listing-subcategory">Listing type</label><select id="listing-subcategory" name="listingSubcategory"><option value="">Choose a business type first</option></select><small id="listing-subcategory-help">Choose the closest type for your proposed listing.</small></div>
+          <div class="field full"><label for="listing-destination">Listing location</label><input id="listing-destination" name="listingDestination" maxlength="120" placeholder="City, region or neighbourhood; optional if same as main destination"></div>
+          <div class="field full"><label id="listing-detail-label" for="listing-detail">Category-specific detail</label><textarea id="listing-detail" name="listingDetail" maxlength="700" placeholder="Choose a business type first to see what details are useful."></textarea><small id="listing-detail-help">No prices, exact private addresses, or live availability.</small></div>
+          <div class="field full"><label for="listing-description">What should travellers know?</label><textarea id="listing-description" name="listingDescription" maxlength="1400" placeholder="Describe the offering accurately. This text is only public if the listing is approved."></textarea></div>
+          <label class="consent" for="partner-consent"><input id="partner-consent" name="consent" type="checkbox" required><span>I’m authorized to submit these details. I understand Luxentia stores this request for private human review and, if approved, may publish the business name, type, specialty, destination, website, business description and proposed listing details. My business country, contact details, claim URL and reviewer notes remain private to authorized reviewers. Applications are free now; this form does not create an account, contract, booking, payment or automatic email. I agree to the <a href="/privacy">Privacy notice</a>.</span></label>
+          <div class="honeypot" aria-hidden="true"><label for="website-honeypot">Leave this field empty</label><input id="website-honeypot" name="websiteHoneypot" tabindex="-1" autocomplete="off"></div>
+          <button class="button" id="partner-submit" type="submit">Submit free application <span aria-hidden="true">→</span></button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite" tabindex="-1"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="wrap footer-inner"><span>© 2026 Luxentia · For hosts</span><span>Discovery only · No live inventory or booking</span><a href="/privacy">Privacy notice ↗</a></div></footer>
+  <script src="/_asset-versions/e919a9f04bc5840230c723b356e1b6a0c542fb7a6e2504e064d25e36fc3a8002/partners.js" defer></script>
+  <script src="/_asset-versions/da43351c2cbd4899120d052c7f822ee4766acb265b35cd2607423f55184bd95b/cookie-consent.js" defer></script>
+</body>
+</html>

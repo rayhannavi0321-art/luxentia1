@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Sample image placeholder</title>
+  <desc id="desc">Illustration only. Not a photograph of a real place or listing.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d9ded5"/>
+      <stop offset="1" stop-color="#a9bbb4"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6b928f"/>
+      <stop offset="1" stop-color="#375e60"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#sky)"/>
+  <circle cx="940" cy="190" r="78" fill="#f2e7c9" opacity=".8"/>
+  <path d="M0 440 180 300l150 110 170-210 190 240 180-135 170 150 160-100v445H0Z" fill="#788e7d" opacity=".72"/>
+  <path d="M0 505c180-45 285-20 430 10s300 35 430-8 245-45 340-18v311H0Z" fill="url(#sea)"/>
+  <rect x="255" y="535" width="690" height="145" rx="22" fill="#f7f4eb" opacity=".92"/>
+  <text x="600" y="596" text-anchor="middle" fill="#243833" font-family="Arial, sans-serif" font-size="38" font-weight="700" letter-spacing="5">SAMPLE IMAGE</text>
+  <text x="600" y="640" text-anchor="middle" fill="#43594f" font-family="Arial, sans-serif" font-size="20">Illustration only — not a real listing photo</text>
+</svg>

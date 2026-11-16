@@ -1,0 +1,37 @@
+// Public candidate: staging account and D1 IDs are nonfunctional placeholders; restore private values locally before use.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "luxentia-staging",
+  "account_id": "00000000000000000000000000000000",
+  "main": "src/worker.staging.js",
+  "compatibility_date": "2026-11-13",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "vars": {
+    "LUXENTIA_STAGING": "synthetic-only",
+    "REVIEWER_EMAIL": "reviewer@example.test",
+    "RETENTION_POLICY": "no limit",
+    "BUSINESS_BILLING_MODE": "disabled",
+    "SUPABASE_TRAVELER_AUTH_ENABLED": "false",
+    "SUPABASE_EMAIL_LINK_ENABLED": "false",
+    "SUPABASE_GOOGLE_ENABLED": "false",
+    "SUPABASE_EMAIL_SENDER_VERIFIED": "false",
+    "SUPABASE_GOOGLE_OAUTH_READY": "false",
+    "TRANSACTIONAL_EMAIL_ENABLED": "false"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "luxentia-staging",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "observability": { "enabled": false }
+}
