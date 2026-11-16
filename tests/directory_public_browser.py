@@ -19,7 +19,7 @@ with sync_playwright() as playwright:
     page = browser.new_page()
     page_errors = []
     page.on('pageerror', lambda error: page_errors.append(str(error)))
-    page.route('**/hero-maldives.webp', lambda route: route.fulfill(status=404))
+    page.route('**/hero-maldives-optimized.webp', lambda route: route.fulfill(status=404))
 
     response = page.goto(f'{base}/destinations', wait_until='networkidle')
     if not response or response.status != 200:
@@ -27,6 +27,10 @@ with sync_playwright() as playwright:
     page.locator('#destination-grid .destination-card').first.wait_for(timeout=10000)
     if page.locator('#destination-grid .destination-card').count() != 3:
         raise AssertionError('The destinations index did not hydrate all three directory destinations.')
+    consent_banner = page.locator('#cookie-consent')
+    if consent_banner.is_visible():
+        page.get_by_role('button', name='Use essential only').click()
+        expect(consent_banner).to_be_hidden()
 
     page.set_viewport_size({'width': 390, 'height': 844})
     for path in ['/', '/destinations', '/stays', '/experiences']:

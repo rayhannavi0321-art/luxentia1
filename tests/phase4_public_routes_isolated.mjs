@@ -93,7 +93,10 @@ async function main() {
   assert.match(methodologyResponse.headers.get('content-type') || '', /text\/html/);
   const privacyResponse = await fetch(`${base}/privacy`);
   assert.equal(privacyResponse.status, 200, 'The Phase 5 privacy notice must be publicly reachable.');
-  assert.match(await privacyResponse.text(), /promises to reply within 24 hours/);
+  const privacyHtml = await privacyResponse.text();
+  assert.match(privacyHtml, /promises to reply within 24 hours/);
+  assert.match(privacyHtml, /<meta name="robots" content="noindex, follow">/,
+    'The working-draft privacy notice remains reachable but noindex.');
   for (const route of ['/accessibility', '/terms', '/about', '/contact', '/faq', '/directory']) {
     const page = await fetch(`${base}${route}`);
     assert.equal(page.status, 200, `${route} should be publicly reachable.`);
@@ -102,9 +105,14 @@ async function main() {
     assert.doesNotMatch(html, /pending Rayhan’s confirmation/i, `${route} should not retain the old pending response text.`);
   }
   assert.equal((await fetch(`${base}/privacy.html`)).status, 200, 'The public privacy notice HTML asset should be served.');
-  for (const route of ['/cookies', '/accessibility', '/terms']) assert.equal((await fetch(`${base}${route}`)).status, 200, `${route} should be publicly reachable.`);
+  const termsResponse = await fetch(`${base}/terms`);
+  assert.equal(termsResponse.status, 200, 'The Terms draft should be publicly reachable.');
+  assert.match(await termsResponse.text(), /<meta name="robots" content="noindex, follow">/,
+    'The working-draft Terms page remains reachable but noindex.');
+  for (const route of ['/cookies', '/accessibility']) assert.equal((await fetch(`${base}${route}`)).status, 200, `${route} should be publicly reachable.`);
   const sitemap = await (await fetch(`${base}/sitemap.xml`)).text();
-  for (const route of ['/privacy', '/cookies', '/accessibility']) assert.match(sitemap, new RegExp(`luxentia\\.getluxentia\\.workers\\.dev${route}`), `${route} should appear in the public sitemap.`);
+  for (const route of ['/cookies', '/accessibility']) assert.match(sitemap, new RegExp(`luxentia\\.getluxentia\\.workers\\.dev${route}`), `${route} should appear in the public sitemap.`);
+  for (const route of ['/privacy', '/terms']) assert.doesNotMatch(sitemap, new RegExp(`luxentia\\.getluxentia\\.workers\\.dev${route}`), `${route} must remain out of the sitemap while it is a noindex draft.`);
   const privacyDraft = await readFile(path.join(root, 'docs', 'privacy-draft.html'), 'utf8');
   assert.match(privacyDraft, /<meta name="robots" content="noindex, nofollow">/,
     'The local privacy draft remains explicitly noindex and unpublished.');
@@ -155,8 +163,8 @@ async function main() {
     VALUES (${sql(r2Partner)}, 'new_business', 'Synthetic R2 Test Host', 'small_business', 'dining', 'Ubud', 'Synthetic R2 Photo Test', 'Synthetic Host', 'r2-host@example.test', 'Disposable local fixture only; not a real business.', ${sql(timestamp)}, 'approved', ${sql(timestamp)});
     INSERT INTO businesses (id, partner_submission_id, name, category, specialty, country, website, description, status, is_placeholder, created_at, updated_at)
     VALUES ('business-phase4-r2-local', ${sql(r2Partner)}, 'Synthetic R2 Test Host', 'small_business', 'dining', 'Indonesia', 'https://business.example.test', 'Disposable local business fixture only.', 'approved', 0, ${sql(timestamp)}, ${sql(timestamp)});
-    INSERT INTO listings (id, partner_submission_id, business_id, destination_id, slug, title, type, status, is_placeholder, is_verified, created_at, updated_at)
-    VALUES (${sql(r2Listing)}, ${sql(r2Partner)}, 'business-phase4-r2-local', 'destination-ubud', 'phase4-r2-local-photo-test', 'Synthetic R2 Photo Test', 'stay', 'published', 0, 0, ${sql(timestamp)}, ${sql(timestamp)});
+    INSERT INTO listings (id, partner_submission_id, business_id, destination_id, slug, title, type, status, is_placeholder, is_verified, description, created_at, updated_at)
+    VALUES (${sql(r2Listing)}, ${sql(r2Partner)}, 'business-phase4-r2-local', 'destination-ubud', 'phase4-r2-local-photo-test', 'Synthetic R2 Photo Test', 'stay', 'published', 0, 0, 'Synthetic local listing description used only in the disposable acceptance fixture. It provides substantive detail so the SEO eligibility test exercises an indexable published listing.', ${sql(timestamp)}, ${sql(timestamp)});
     INSERT INTO inquiries (id, name, email, destination, created_at, consent_at, status, partner_id)
     VALUES (${sql(r2Inquiry)}, 'Synthetic Traveler', 'r2-traveler@example.test', 'Ubud', ${sql(timestamp)}, ${sql(timestamp)}, 'closed', ${sql(r2Partner)});`);
   const legacyBadPartnerA = '60000000-0000-4000-8000-000000000001';
