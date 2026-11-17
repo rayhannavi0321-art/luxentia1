@@ -1,6 +1,8 @@
 const DIRECTORY_API = '/api/directory';
 const PLACEHOLDER_IMAGE = '/directory-placeholder.svg';
 const TYPE_LABELS = { stay: 'Stay', experience: 'Experience', dining: 'Dining', tour: 'Tour' };
+const COLLECTION_TYPES = { stays: ['stay'], experiences: ['experience', 'dining', 'tour'], dining: ['dining'], tours: ['tour'] };
+const COLLECTION_EMPTY_MESSAGES = { stays: 'No published stays are available yet.', experiences: 'No published experiences are available yet.', dining: 'No published dining listings are available yet.', tours: 'No published tour listings are available yet.' };
 const $ = (selector, root = document) => root.querySelector(selector);
 
 function node(tag, className = '', value = '') {
@@ -587,13 +589,18 @@ async function loadDestinations(container) {
 }
 async function loadCollection(container, view) {
   container.setAttribute('aria-busy', 'true');
-  const types = view === 'stays' ? ['stay'] : ['experience', 'dining', 'tour'];
+  const types = COLLECTION_TYPES[view];
+  if (!types) {
+    container.removeAttribute('aria-busy');
+    pageError(container, 'This collection is not available.');
+    return;
+  }
   try {
     const responses = await Promise.all(types.map(type => getJson(`/listings?type=${encodeURIComponent(type)}`)));
     const listings = responses.flatMap(result => result.listings || []);
     listings.sort((a, b) => `${a.destination?.name || ''}${a.title || ''}`.localeCompare(`${b.destination?.name || ''}${b.title || ''}`));
     container.replaceChildren();
-    if (!listings.length) container.append(node('p', 'catalog-note', view === 'stays' ? 'No published stays are available yet.' : 'No published experiences are available yet.'));
+    if (!listings.length) container.append(node('p', 'catalog-note', COLLECTION_EMPTY_MESSAGES[view]));
     else listings.forEach(item => container.append(listingCard(item)));
   } catch (error) { pageError(container, `Directory listings could not be loaded. ${error.message}`, () => loadCollection(container, view)); }
   finally { container.removeAttribute('aria-busy'); }
@@ -626,7 +633,8 @@ async function loadListingDetail() {
 
 const collectionPage = $('[data-catalog-view]');
 if (collectionPage?.dataset.catalogView === 'destinations') loadDestinations($('#destination-grid'));
-if (collectionPage?.dataset.catalogView === 'stays') loadCollection($('#catalog-results'), 'stays');
-if (collectionPage?.dataset.catalogView === 'experiences') loadCollection($('#catalog-results'), 'experiences');
+if (collectionPage && Object.hasOwn(COLLECTION_TYPES, collectionPage.dataset.catalogView)) {
+  loadCollection($('#catalog-results'), collectionPage.dataset.catalogView);
+}
 if ($('[data-detail-kind="destination"]')) loadDestinationDetail();
 if ($('[data-detail-kind="listing"]')) loadListingDetail();

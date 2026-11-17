@@ -53,6 +53,7 @@ async function main() {
     assets: { directory: path.join(root, 'public'), binding: 'ASSETS', run_worker_first: [
       '/api/*', '/', '/privacy', '/cookies', '/accessibility', '/terms', '/about', '/contact', '/faq', '/partners', '/review', '/review-form', '/how-we-choose', '/directory', '/host-login', '/host-portal',
       '/admin', '/admin.html', '/admin-directory', '/admin-directory.html', '/admin-directory.js',
+      '/discover.html', '/dining.html', '/tours.html',
       '/destinations/*', '/stays/*', '/experiences/*', '/trip/*', '/my-trips', '/my-trips.html', '/sitemap.xml', '/search',
     ] },
     vars: {
@@ -110,6 +111,18 @@ async function main() {
   assert.match(await termsResponse.text(), /<meta name="robots" content="noindex, follow">/,
     'The working-draft Terms page remains reachable but noindex.');
   for (const route of ['/cookies', '/accessibility']) assert.equal((await fetch(`${base}${route}`)).status, 200, `${route} should be publicly reachable.`);
+  const discoveryPages = [
+    ['/discover.html', /Choose a starting point/, /data-catalog-view="destinations"/],
+    ['/dining.html', /data-catalog-view="dining"/, /not ranked or boosted by payment/],
+    ['/tours.html', /data-catalog-view="tours"/, /No schedules, capacity, prices/],
+  ];
+  for (const [route, expectedContent, trustContent] of discoveryPages) {
+    const page = await fetch(`${base}${route}`);
+    const html = await page.text();
+    assert.equal(page.status, 200, `${route} should be publicly reachable.`);
+    assert.match(html, expectedContent, `${route} should show its intended discovery content.`);
+    assert.match(html, trustContent, `${route} should make its relevant limits clear.`);
+  }
   const sitemap = await (await fetch(`${base}/sitemap.xml`)).text();
   for (const route of ['/cookies', '/accessibility']) assert.match(sitemap, new RegExp(`luxentia\\.getluxentia\\.workers\\.dev${route}`), `${route} should appear in the public sitemap.`);
   for (const route of ['/privacy', '/terms']) assert.doesNotMatch(sitemap, new RegExp(`luxentia\\.getluxentia\\.workers\\.dev${route}`), `${route} must remain out of the sitemap while it is a noindex draft.`);

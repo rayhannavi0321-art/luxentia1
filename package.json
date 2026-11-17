@@ -23,6 +23,7 @@
     "test:traveler-browser": "python3 ./tests/traveler_browser_smoke.py",
     "test:phase3-email-state": "node ./tests/phase3_email_state.test.mjs && node ./tests/resend_email_sender.test.mjs && node ./tests/newsletter_api_isolated.mjs",
     "test:browser": "python3 ./tests/browser_smoke.py",
+    "test:discovery": "node ./tests/discovery_pages.test.mjs",
     "test:inquiry-browser": "python3 ./tests/inquiry_retry_browser.py",
     "test:directory-api": "node ./tests/directory_api_isolated.mjs",
     "test:directory-browser": "python3 ./tests/directory_admin_browser.py",

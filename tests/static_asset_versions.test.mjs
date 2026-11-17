@@ -13,10 +13,10 @@ const publicRoot = path.join(projectRoot, 'public');
 const expectedSurfaces = [
   '404.html', '500.html', 'about.html', 'accessibility.html', 'admin-directory.html',
   'admin.html', 'contact.html', 'cookies.html', 'destination-detail.html', 'destinations.html',
-  'directory.html', 'experiences.html', 'faq.html', 'host-login.html', 'host-portal.html',
+  'directory.html', 'dining.html', 'discover.html', 'experiences.html', 'faq.html', 'host-login.html', 'host-portal.html',
   'how-we-choose.html', 'index.html', 'journal-article.html', 'journal.html', 'listing-detail.html',
   'my-trips.html', 'partners.html', 'privacy.html', 'review-form.html', 'review.html',
-  'search.html', 'shared-trip.html', 'stays.html', 'terms.html',
+  'search.html', 'shared-trip.html', 'stays.html', 'terms.html', 'tours.html',
 ].sort();
 const HASHED_PATH_RE = /^\/_asset-versions\/([a-f0-9]{64})(\/.*)$/i;
 const ATTRIBUTE_RE = /\b(src|href)(\s*=\s*)(["'])(.*?)\3/i;
@@ -131,8 +131,8 @@ async function testMappedReleaseOverlap() {
         await readPinnedAsset(fixturePublic, ref.url);
       }
     }
-    assert.equal(previousReferenceCount, 105);
-    assert.equal(logicalAssetPaths.size, 31);
+    assert.equal(previousReferenceCount, 121);
+    assert.equal(logicalAssetPaths.size, 32);
 
     for (const logicalPath of logicalAssetPaths) {
       const source = path.join(fixturePublic, logicalPath.slice(1));
@@ -142,14 +142,14 @@ async function testMappedReleaseOverlap() {
 
     const built = await pinStaticAssets({ publicRoot: fixturePublic });
     assert.deepEqual(built, {
-      htmlSurfaces: 29,
-      references: 105,
-      uniqueAssets: 31,
-      changedReferences: 105,
-      changedHtmlFiles: 29,
+      htmlSurfaces: 32,
+      references: 121,
+      uniqueAssets: 32,
+      changedReferences: 121,
+      changedHtmlFiles: 32,
     });
     const currentCheck = await checkPinnedAssets({ publicRoot: fixturePublic });
-    assert.equal(currentCheck.references, 105);
+    assert.equal(currentCheck.references, 121);
 
     let currentReferenceCount = 0;
     for (const filename of expectedSurfaces) {
@@ -165,7 +165,7 @@ async function testMappedReleaseOverlap() {
         currentReferenceCount += 1;
       }
     }
-    assert.equal(currentReferenceCount, 105);
+    assert.equal(currentReferenceCount, 121);
 
     // Roll back every mapped HTML page while release-two files remain present.
     for (const filename of expectedSurfaces) {
@@ -183,15 +183,15 @@ async function testMappedReleaseOverlap() {
         rollbackReferenceCount += 1;
       }
     }
-    assert.equal(rollbackReferenceCount, 105);
+    assert.equal(rollbackReferenceCount, 121);
   } finally {
     await rm(tempRoot, { recursive: true, force: true });
   }
 }
 
 const pinned = await checkPinnedAssets({ publicRoot });
-assert.equal(pinned.references, 105, 'All mapped JS/CSS references must be version-pinned.');
-assert.equal(pinned.htmlSurfaces, 29, 'All mapped HTML surfaces must be covered.');
+assert.equal(pinned.references, 121, 'All mapped JS/CSS references must be version-pinned.');
+assert.equal(pinned.htmlSurfaces, 32, 'All mapped HTML surfaces must be covered.');
 assert.deepEqual((await (async () => {
   const { readdir } = await import('node:fs/promises');
   const names = (await readdir(publicRoot)).filter(name => name.endsWith('.html')).sort();
@@ -208,14 +208,14 @@ for (const filename of expectedSurfaces) {
     verifiedReferences += 1;
   }
 }
-assert.equal(verifiedReferences, 105);
+assert.equal(verifiedReferences, 121);
 const embeddedAssets = createEmbeddedAssets();
 const uniquePinnedUrls = new Map();
 for (const filename of expectedSurfaces) {
   const html = await readFile(path.join(publicRoot, filename), 'utf8');
   for (const ref of extractAssetReferences(html)) uniquePinnedUrls.set(ref.url.pathname, ref.url);
 }
-assert.equal(uniquePinnedUrls.size, 31, 'All 31 distinct current JS/CSS URLs must be covered.');
+assert.equal(uniquePinnedUrls.size, 32, 'All 32 distinct current JS/CSS URLs must be covered.');
 for (const [pathname, url] of uniquePinnedUrls) {
   const request = new Request(`https://static-assets.invalid${pathname}${url.search}`);
   const response = await embeddedAssets.fetch(request);
@@ -228,4 +228,4 @@ for (const [pathname, url] of uniquePinnedUrls) {
 }
 await testTwoReleaseOverlap();
 await testMappedReleaseOverlap();
-console.log('PASS static asset version tests: 105 references / 29 HTML surfaces / 31 distinct URLs, embedded and Worker ASSETS serving, SHA-256 URL/body agreement, and all-page old-release/rollback overlap.');
+console.log('PASS static asset version tests: 121 references / 32 HTML surfaces / 32 distinct URLs, embedded and Worker ASSETS serving, SHA-256 URL/body agreement, and all-page old-release/rollback overlap.');
