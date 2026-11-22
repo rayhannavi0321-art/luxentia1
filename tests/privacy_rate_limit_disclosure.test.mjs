@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
-const html = await readFile(new URL('../public/privacy.html', import.meta.url), 'utf8');
+const html = await readFile(new URL('../docs/privacy-draft.html', import.meta.url), 'utf8');
 const section = html.match(/<section class="content-section"><h2>Analytics and browser storage<\/h2>([\s\S]*?)<\/section>/)?.[1];
 assert.ok(section, 'The privacy notice must include its analytics and browser storage section.');
 

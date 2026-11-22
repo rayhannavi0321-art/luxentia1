@@ -10,7 +10,6 @@
     "run_worker_first": [
       "/api/*",
       "/",
-      "/privacy",
       "/partners",
       "/review",
       "/admin",

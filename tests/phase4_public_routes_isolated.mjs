@@ -51,7 +51,7 @@ async function main() {
     main: path.join(root, 'src', 'worker.js'),
     compatibility_date: '2025-09-01', compatibility_flags: ['nodejs_compat'],
     assets: { directory: path.join(root, 'public'), binding: 'ASSETS', run_worker_first: [
-      '/api/*', '/', '/privacy', '/cookies', '/accessibility', '/terms', '/about', '/contact', '/faq', '/partners', '/review', '/review-form', '/how-we-choose', '/directory', '/host-login', '/host-portal',
+      '/api/*', '/', '/cookies', '/accessibility', '/terms', '/about', '/contact', '/faq', '/partners', '/review', '/review-form', '/how-we-choose', '/directory', '/host-login', '/host-portal',
       '/admin', '/admin.html', '/admin-directory', '/admin-directory.html', '/admin-directory.js',
       '/destinations/*', '/stays/*', '/experiences/*', '/trip/*', '/my-trips', '/my-trips.html', '/sitemap.xml', '/search',
     ] },
@@ -92,11 +92,7 @@ async function main() {
   assert.equal(methodologyResponse.status, 200);
   assert.match(methodologyResponse.headers.get('content-type') || '', /text\/html/);
   const privacyResponse = await fetch(`${base}/privacy`);
-  assert.equal(privacyResponse.status, 200, 'The Phase 5 privacy notice must be publicly reachable.');
-  const privacyHtml = await privacyResponse.text();
-  assert.match(privacyHtml, /promises to reply within 24 hours/);
-  assert.match(privacyHtml, /<meta name="robots" content="noindex, follow">/,
-    'The working-draft privacy notice remains reachable but noindex.');
+  assert.equal(privacyResponse.status, 404, 'The unpublished privacy draft must not be served.');
   for (const route of ['/accessibility', '/terms', '/about', '/contact', '/faq', '/directory']) {
     const page = await fetch(`${base}${route}`);
     assert.equal(page.status, 200, `${route} should be publicly reachable.`);
@@ -104,7 +100,7 @@ async function main() {
     assert.match(html, /within 24 hours/i, `${route} should state the approved 24-hour response promise.`);
     assert.doesNotMatch(html, /pending Rayhan’s confirmation/i, `${route} should not retain the old pending response text.`);
   }
-  assert.equal((await fetch(`${base}/privacy.html`)).status, 200, 'The public privacy notice HTML asset should be served.');
+  assert.equal((await fetch(`${base}/privacy.html`)).status, 404, 'The privacy draft must not be exposed as a static HTML asset.');
   const termsResponse = await fetch(`${base}/terms`);
   assert.equal(termsResponse.status, 200, 'The Terms draft should be publicly reachable.');
   assert.match(await termsResponse.text(), /<meta name="robots" content="noindex, follow">/,
@@ -114,9 +110,9 @@ async function main() {
   for (const route of ['/cookies', '/accessibility']) assert.match(sitemap, new RegExp(`luxentia\\.getluxentia\\.workers\\.dev${route}`), `${route} should appear in the public sitemap.`);
   for (const route of ['/privacy', '/terms']) assert.doesNotMatch(sitemap, new RegExp(`luxentia\\.getluxentia\\.workers\\.dev${route}`), `${route} must remain out of the sitemap while it is a noindex draft.`);
   const privacyDraft = await readFile(path.join(root, 'docs', 'privacy-draft.html'), 'utf8');
-  assert.match(privacyDraft, /<meta name="robots" content="noindex, nofollow">/,
-    'The local privacy draft remains explicitly noindex and unpublished.');
-  assert.match(privacyDraft, /approved business host account only where one is connected/,
+  assert.match(privacyDraft, /<meta name="robots" content="noindex, follow">/,
+    'The internal privacy draft remains clearly marked noindex.');
+  assert.match(privacyDraft, /approved host account only where one is connected/,
     'The privacy draft qualifies host sharing on a connected approved account.');
   const contactPage = await readFile(path.join(root, 'public', 'contact.html'), 'utf8');
   assert.match(contactPage, /rayhanpatel9898@gmail\.com/);
@@ -144,7 +140,7 @@ async function main() {
   assert.equal(photoConfig.available, true, 'The approved local R2 binding enables private moderation uploads.');
   assert.equal(photoConfig.publicServing, false, 'Public photo serving remains disabled pending safe image processing.');
   assert.match(photoConfig.message, /private moderation only/);
-  console.log('PASS: real app Worker serves public Phase 5 policies and the existing public routes, while the old privacy draft remains separate and photos are moderator-only.');
+  console.log('PASS: real app Worker keeps the privacy draft unpublished, serves existing public routes, and keeps photos moderator-only.');
 
   const regression = spawnSync(process.execPath, [path.join(root, 'tests', 'directory_api_isolated.mjs')], {
     cwd: root, encoding: 'utf8', timeout: 120_000,

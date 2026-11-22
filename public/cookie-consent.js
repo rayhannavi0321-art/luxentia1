@@ -31,14 +31,14 @@
     const message = document.createElement('p');
     const heading = document.createElement('strong');
     heading.textContent = 'Privacy & storage. ';
-    message.append(heading, document.createTextNode('Essential storage supports saved trips and sign-in. Core destination search may send the destination you type to Luxentia, separately from optional analytics. Optional first-party analytics records daily totals only if you allow it. “Use essential only” keeps those counts off. Read our '));
-    const privacy = document.createElement('a');
-    privacy.href = '/privacy';
-    privacy.textContent = 'privacy notice';
+    message.append(heading, document.createTextNode('Essential storage supports saved trips and sign-in. Core destination search may send the destination you type to Luxentia, separately from optional analytics. Optional first-party analytics records daily totals only if you allow it. “Use essential only” keeps those counts off. See the '));
     const cookies = document.createElement('a');
     cookies.href = '/cookies';
     cookies.textContent = 'cookie policy';
-    message.append(privacy, document.createTextNode(' and '), cookies, document.createTextNode('.'));
+    const privacy = document.createElement('a');
+    privacy.href = 'mailto:rayhanpatel9898@gmail.com?subject=Privacy%20question';
+    privacy.textContent = 'email Luxentia';
+    message.append(cookies, document.createTextNode('. For privacy questions, '), privacy, document.createTextNode('.'));
 
     const actions = document.createElement('div');
     actions.className = 'cookie-consent-actions';

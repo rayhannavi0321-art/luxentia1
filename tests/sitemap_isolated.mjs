@@ -138,13 +138,15 @@ INSERT INTO listings (id, business_id, destination_id, slug, title, type, summar
   for (const pathName of basePaths) {
     assert(locationSet.has(new URL(pathName, canonicalOrigin).href), `The base page ${pathName} is missing.`);
   }
-  for (const draftPath of ['/privacy', '/terms']) {
-    assert(!locationSet.has(new URL(draftPath, canonicalOrigin).href), `Working legal draft ${draftPath} must stay out of the sitemap.`);
-    const draftResponse = await fetch(`${baseUrl}${draftPath}`);
-    const draftHtml = await draftResponse.text();
-    assert(draftResponse.status === 200, `Working legal draft ${draftPath} was not served.`);
-    assert(/<meta name="robots" content="noindex, follow">/.test(draftHtml), `Working legal draft ${draftPath} must be noindex.`);
-  }
+  const unpublishedPrivacy = await fetch(`${baseUrl}/privacy`);
+  assert(unpublishedPrivacy.status === 404, 'The unpublished privacy draft must not be served.');
+  assert(!locationSet.has(new URL('/privacy', canonicalOrigin).href), 'The unpublished privacy draft must stay out of the sitemap.');
+  const draftPath = '/terms';
+  assert(!locationSet.has(new URL(draftPath, canonicalOrigin).href), `Working legal draft ${draftPath} must stay out of the sitemap.`);
+  const draftResponse = await fetch(`${baseUrl}${draftPath}`);
+  const draftHtml = await draftResponse.text();
+  assert(draftResponse.status === 200, `Working legal draft ${draftPath} was not served.`);
+  assert(/<meta name="robots" content="noindex, follow">/.test(draftHtml), `Working legal draft ${draftPath} must be noindex.`);
   assert(locationSet.has(new URL('/directory', canonicalOrigin).href), 'The published real-listing directory hub is missing.');
   for (const excludedHub of ['/destinations', '/stays', '/experiences', '/journal']) {
     assert(!locationSet.has(new URL(excludedHub, canonicalOrigin).href), `Empty or placeholder-heavy hub ${excludedHub} appeared in the sitemap.`);

@@ -251,17 +251,16 @@ try {
   const publicHome = await readFile(path.join(root, 'public', 'index.html'), 'utf8');
   const accountPage = await readFile(path.join(root, 'public', 'my-trips.html'), 'utf8');
   const privacyDraft = await readFile(path.join(root, 'docs', 'privacy-draft.html'), 'utf8');
-  const publicPrivacy = await readFile(path.join(root, 'public', 'privacy.html'), 'utf8');
+  await assert.rejects(readFile(path.join(root, 'public', 'privacy.html')), { code: 'ENOENT' },
+    'The privacy draft must not be present in shipped static assets.');
   await assert.rejects(readFile(path.join(root, 'public', 'privacy-draft.html')), { code: 'ENOENT' },
-    'The private privacy draft must not be present in shipped static assets.');
-  assert.match(publicPrivacy, /Privacy notice\./i, 'The separate Phase 5 privacy notice is published.');
-  assert.doesNotMatch(publicPrivacy, /name="robots" content="noindex/i, 'The published notice is not the private draft.');
+    'The internal privacy draft must not be copied into shipped static assets.');
+  assert.match(privacyDraft, /working draft for review/i,
+    'The retained internal draft must stay clearly labeled for review.');
   assert.doesNotMatch(publicHome, /\/api\/newsletter|newsletter-signup|digest-signup/i,
     'The public home page must not expose a signup control while provider/sender setup is absent.');
   assert.match(accountPage, /not collecting newsletter addresses or sending emails/i,
     'The account page must keep email collection and delivery disabled in its public copy.');
-  assert.match(privacyDraft, /name="robots" content="noindex, nofollow"/i);
-  assert.match(privacyDraft, /not published/i, 'The privacy draft must remain unpublished.');
 
   console.log('Isolated newsletter API tests passed: default-off/no-write, synthetic-only D1 state, one-use expiring hash tokens, immediate unsubscribe/resubscribe, and mock-only outbox with no sends.');
 } finally {

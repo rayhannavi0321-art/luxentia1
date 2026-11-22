@@ -15,9 +15,11 @@ const expectedSurfaces = [
   'admin.html', 'contact.html', 'cookies.html', 'destination-detail.html', 'destinations.html',
   'directory.html', 'experiences.html', 'faq.html', 'host-login.html', 'host-portal.html',
   'how-we-choose.html', 'index.html', 'journal-article.html', 'journal.html', 'listing-detail.html',
-  'my-trips.html', 'partners.html', 'privacy.html', 'review-form.html', 'review.html',
+  'my-trips.html', 'partners.html', 'review-form.html', 'review.html',
   'search.html', 'shared-trip.html', 'stays.html', 'terms.html',
 ].sort();
+await assert.rejects(readFile(path.join(publicRoot, 'privacy.html')), { code: 'ENOENT' },
+  'The unpublished privacy draft must not be bundled as a public static asset.');
 const HASHED_PATH_RE = /^\/_asset-versions\/([a-f0-9]{64})(\/.*)$/i;
 const ATTRIBUTE_RE = /\b(src|href)(\s*=\s*)(["'])(.*?)\3/i;
 const TAG_RE = /<(?:script|link)\b[^>]*>/gi;

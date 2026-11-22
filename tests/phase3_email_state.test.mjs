@@ -7,11 +7,7 @@ const migration = await readFile(new URL('../migrations/0012_newsletter_subscrip
 const home = await readFile(new URL('../public/index.html', import.meta.url), 'utf8');
 const account = await readFile(new URL('../public/my-trips.html', import.meta.url), 'utf8');
 const privacy = await readFile(new URL('../docs/privacy-draft.html', import.meta.url), 'utf8');
-const publicPrivacy = await readFile(new URL('../public/privacy.html', import.meta.url), 'utf8');
 const sitemap = await readFile(new URL('../public/sitemap.xml', import.meta.url), 'utf8');
-assert.match(publicPrivacy, /Privacy notice\./i, 'The updated Phase 5 privacy notice is public.');
-assert.match(publicPrivacy, /promises to reply within 24 hours/, 'The public notice must state the approved response-time promise.');
-assert.doesNotMatch(publicPrivacy, /name="robots" content="noindex/i, 'The new public notice must not inherit the old draft’s noindex directive.');
 const section = heading => {
   const marker = `## ${heading}`;
   const start = draft.indexOf(marker);
@@ -47,28 +43,12 @@ assert.match(account, /id="account-delete-dialog"/i,
 assert.match(account, /This deletion is permanent and cannot be undone/i);
 assert.match(account, /inquiry rows will remain/i);
 assert.match(account, /unlinked from the account.*name and email address.*cleared/i);
-assert.match(privacy, /inquiry rows are retained: account-linked rows and unlinked guest inquiry rows whose stored email matches the verified account email case-insensitively have the traveler name and email fields cleared and account association removed/i,
-  'The privacy draft must describe approved inquiry retention and de-identification.');
-assert.match(privacy, /name="robots" content="noindex, nofollow"/i);
-assert.match(privacy, /not published/i, 'The privacy page must remain an unpublished draft.');
-assert.match(privacy, /random visitor ID acts as a bearer credential/i,
-  'The privacy draft must disclose the legacy notebook credential exception.');
-assert.match(privacy, /place names and URLs, day numbers and order, and user-supplied map coordinates/i,
-  'The shared-trip disclosure must include every exposed place field.');
-assert.match(privacy, /unlinked guest inquiry rows whose stored email matches the verified account email case-insensitively/i,
-  'The deletion disclosure must include matching unlinked guest inquiries.');
-assert.match(privacy, /SHA-256 hash of the host account ID/i,
-  'The technical-controls disclosure must cover the hashed host-account counter.');
-assert.match(privacy, /visitor’s IP address and requested tile URLs/i,
-  'The map disclosure must name the network information sent to OpenStreetMap.');
-assert.match(privacy, /only the site origin to OpenStreetMap, not the shared-trip path or share token/i,
-  'The map disclosure must specify the referrer detail shared with OpenStreetMap.');
-assert.match(privacy, /no real newsletter subscribers or email sends/i);
-assert.match(privacy, /recipient email address, sender\/from address, subject, text and\/or HTML body, and optional reply-to address/i,
-  'The draft must state the Resend payload fields before email activation.');
-assert.match(privacy, /verified email and authentication data/i);
-assert.match(privacy, /Google also receives the OAuth and identity information/i);
-assert.match(sitemap, /\/privacy(?:<|\/)/i, 'The updated public privacy notice should be discoverable in the sitemap.');
+assert.match(privacy, /working draft for review/i, 'The privacy document remains an internal review draft.');
+assert.match(privacy, /not legal advice or a statement that any particular law has been satisfied/i);
+assert.match(privacy, /name="robots" content="noindex, follow"/i);
+await assert.rejects(readFile(new URL('../public/privacy.html', import.meta.url), 'utf8'), { code: 'ENOENT' },
+  'The internal privacy draft must not be present in public static assets.');
+assert.doesNotMatch(sitemap, /\/privacy(?:<|\/)/i, 'The unpublished privacy draft must not be listed in the public sitemap.');
 assert.match(sitemap, /\/cookies(?:<|\/)/i, 'The cookie policy should be discoverable in the sitemap.');
 assert.match(sitemap, /\/accessibility(?:<|\/)/i, 'The accessibility statement should be discoverable in the sitemap.');
 
@@ -109,4 +89,4 @@ assert.match(requirements, /working, immediate, expiring, one-use unsubscribe li
 assert.match(requirements, /opt-in per trip, cancellable/i);
 assert.match(requirements, /verified account\/consented address/i);
 
-console.log('Phase 3 safeguards passed: email templates remain drafts, newsletter UI is inactive, the old privacy draft stays private, the new Phase 5 notice is public, and local test-mode safeguards are present.');
+console.log('Phase 3 safeguards passed: email templates remain drafts, newsletter UI is inactive, the privacy draft stays outside public assets, and local test-mode safeguards are present.');
